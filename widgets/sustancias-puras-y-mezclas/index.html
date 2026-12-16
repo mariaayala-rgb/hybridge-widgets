@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Sustancias puras y mezclas · Hybridge</title>
+  <meta name="description" content="Descubre con clics, piezas y retos cómo se clasifica la materia: elementos, compuestos y mezclas.">
+  <link rel="canonical" href="https://mariaayala-rgb.github.io/hybridge-widgets/widgets/sustancias-puras-y-mezclas/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hybridge">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="Sustancias puras y mezclas">
+  <meta property="og:description" content="Descubre con clics, piezas y retos cómo se clasifica la materia: elementos, compuestos y mezclas.">
+  <meta property="og:url" content="https://mariaayala-rgb.github.io/hybridge-widgets/widgets/sustancias-puras-y-mezclas/">
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@700;800&display=swap">
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/components.css">
+  <link rel="stylesheet" href="widget.css">
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- Navegación: la genera script.js a partir de data-title -->
+  <nav class="sp-nav" id="spNav" aria-label="Secciones"></nav>
+
+  <main class="sp-deck">
+
+    <!-- 1 PORTADA -->
+    <section class="sp-slide sp-cover" data-title="Inicio" data-name="Portada">
+      <div class="sp-cover-text">
+        <hybridge-logo fill="#FFFFFF" width="120px"></hybridge-logo>
+        <span class="sp-tag">Invitación a la ciencia</span>
+        <h1 class="sp-title sp-title--xl">Sustancias <b class="y">puras</b> y <b class="b">mezclas</b></h1>
+        <p class="sp-lead">¿Qué hace diferente al oro, al agua, al aire y a una ensalada? Vamos a descubrirlo con clics, piezas y retos. 🧩</p>
+        <button type="button" class="hb-btn hb-btn-primary" data-go="1">Empezar →</button>
+      </div>
+      <svg class="sp-cover-art" viewBox="30 50 360 330" aria-hidden="true">
+        <g class="sp-atom"><circle cx="220" cy="200" r="70" fill="#FFB1D2"/><text x="220" y="200" font-size="54">O</text></g>
+        <g class="sp-atom"><circle cx="86" cy="106" r="46" fill="#B6DCFE"/><text x="86" y="106" font-size="38">H</text></g>
+        <g class="sp-atom"><circle cx="336" cy="116" r="46" fill="#B6DCFE"/><text x="336" y="116" font-size="38">H</text></g>
+        <g class="sp-atom"><circle cx="340" cy="330" r="40" fill="#E2F897"/><text x="340" y="330" font-size="30">Au</text></g>
+        <g class="sp-atom"><circle cx="95" cy="325" r="35" fill="#A4F9C8"/><text x="95" y="325" font-size="28">N</text></g>
+      </svg>
+    </section>
+
+    <!-- 2 MAPA -->
+    <section class="sp-slide" data-title="Mapa" data-name="Mapa">
+      <span class="sp-tag">El mapa</span>
+      <h2 class="sp-title">¿Cómo se clasifica la materia?</h2>
+      <p class="sp-hint"><span aria-hidden="true">👆</span> Toca cualquier recuadro para ir directo a ese tema</p>
+      <div class="sp-tree">
+        <div class="sp-node sp-node--root">🌍 Materia</div>
+        <svg class="sp-fork sp-fork--root" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0V50M25 100V50H75V100"/></svg>
+        <div class="sp-branches">
+          <div class="sp-branch">
+            <button type="button" class="sp-node" style="--c:var(--sp-yellow)" data-go="2">Sustancias puras</button>
+            <svg class="sp-fork" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0V50M25 100V50H75V100"/></svg>
+            <div class="sp-leaves">
+              <button type="button" class="sp-node" style="--c:var(--sp-blue)" data-go="3">Elementos</button>
+              <button type="button" class="sp-node" style="--c:var(--sp-mint)" data-go="4">Compuestos</button>
+            </div>
+          </div>
+          <div class="sp-branch">
+            <button type="button" class="sp-node" style="--c:var(--sp-pink)" data-go="6">Mezclas</button>
+            <svg class="sp-fork" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0V50M25 100V50H75V100"/></svg>
+            <div class="sp-leaves">
+              <button type="button" class="sp-node" style="--c:var(--sp-blue)" data-go="7" data-tipo="0">Homogéneas</button>
+              <button type="button" class="sp-node" style="--c:var(--sp-mint)" data-go="7" data-tipo="1">Heterogéneas</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3 SUSTANCIAS PURAS -->
+    <section class="sp-slide" data-title="Puras" data-name="Sustancias puras">
+      <span class="sp-tag">Tema 1</span>
+      <h2 class="sp-title">Sustancias <b class="y">puras</b></h2>
+      <p class="sp-lead">Tienen una composición fija y propiedades definidas. Dale clic a cada tarjeta.</p>
+      <div class="sp-flips" data-flips="puras"></div>
+      <p class="sp-split-note">Se dividen en: <span class="sp-chip" style="--c:var(--sp-blue)">Elementos</span> y <span class="sp-chip" style="--c:var(--sp-mint)">Compuestos</span></p>
+    </section>
+
+    <!-- 4 ELEMENTOS -->
+    <section class="sp-slide" data-title="Elementos" data-name="Elementos">
+      <span class="sp-tag" style="--c:var(--sp-blue)">Tema 1.1</span>
+      <h2 class="sp-title"><b class="b">Elementos</b></h2>
+      <p class="sp-lead">Sustancias que <b class="y">no se pueden descomponer</b> en otras más simples por medios químicos.</p>
+      <div class="sp-flips" data-flips="elementos"></div>
+      <div class="sp-card sp-fact">
+        <p class="sp-fact-h">🧪 ¿Sabías que?</p>
+        <p>Todos los elementos conocidos están ordenados en la <b class="y">tabla periódica</b>. Cada uno tiene su símbolo, como Au u O.</p>
+      </div>
+    </section>
+
+    <!-- 5 COMPUESTOS -->
+    <section class="sp-slide" data-title="Compuestos" data-name="Compuestos">
+      <span class="sp-tag" style="--c:var(--sp-mint)">Tema 1.2</span>
+      <h2 class="sp-title"><b class="m">Compuestos</b></h2>
+      <div class="sp-cols">
+        <div class="sp-text">
+          <p class="sp-lead">Sustancias formadas por <b class="y">dos o más elementos</b> combinados en <b class="y">proporciones fijas</b>.</p>
+          <p>Ejemplo: el <b class="b">agua</b> está formada por <b class="p">hidrógeno</b> y <b class="p">oxígeno</b>. Siempre son <b class="y">2 de H por 1 de O</b>.</p>
+        </div>
+        <div class="sp-card sp-lab" id="spLab">
+          <p class="sp-lab-t" id="spLabT" aria-live="polite">Elementos por separado</p>
+          <svg viewBox="60 60 430 370" aria-hidden="true">
+            <g class="sp-atom sp-o"><circle r="80" fill="#FFB1D2"/><text font-size="60">O</text></g>
+            <g class="sp-atom sp-h1"><circle r="55" fill="#B6DCFE"/><text font-size="44">H</text></g>
+            <g class="sp-atom sp-h2"><circle r="55" fill="#B6DCFE"/><text font-size="44">H</text></g>
+          </svg>
+          <p class="sp-lab-r">Agua: H₂O 💧</p>
+          <button type="button" class="hb-btn hb-btn-primary" id="spWater">⚡ Combinar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6 LEGO -->
+    <section class="sp-slide" data-title="LEGO" data-name="LEGO">
+      <span class="sp-tag">Imagina</span>
+      <h2 class="sp-title">Elementos = <b class="y">piezas de LEGO</b> 🧩</h2>
+      <p class="sp-lead">Cada pieza es un elemento. El conjunto armado es el compuesto. ¡Constrúyelo tú!</p>
+      <p class="sp-step">1. Toca las piezas para agregarlas</p>
+      <div class="sp-bricks" id="spBricks"></div>
+      <p class="sp-step">2. Tu mesa de construcción</p>
+      <div class="sp-card sp-table" id="spTable" role="img" aria-label="Mesa vacía"></div>
+      <p class="sp-msg" id="spMsg" aria-live="polite"></p>
+      <div class="sp-recipes">
+        <span class="sp-card">💧 Agua: <b class="y">2 H + 1 O</b></span>
+        <span class="sp-card">🫧 Dióxido de carbono: <b class="y">1 C + 2 O</b></span>
+        <button type="button" class="hb-btn hb-btn-ghost" id="spClear">Limpiar</button>
+      </div>
+    </section>
+
+    <!-- 7 MEZCLAS -->
+    <section class="sp-slide" data-title="Mezclas" data-name="Mezclas">
+      <span class="sp-tag" style="--c:var(--sp-pink)">Tema 2</span>
+      <h2 class="sp-title"><b class="p">Mezclas</b></h2>
+      <p class="sp-lead">Combinaciones de dos o más sustancias, donde <b class="y">cada una conserva sus propiedades</b>.</p>
+      <div class="sp-mix">
+        <div class="sp-card sp-salad">
+          <span class="sp-em" aria-hidden="true">🥗</span>
+          <p class="sp-salad-h">Cada ingrediente sigue siendo él mismo</p>
+          <p>El tomate sigue sabiendo a tomate aunque esté con la lechuga.</p>
+        </div>
+        <div class="sp-flips sp-flips--col" data-flips="mezclas"></div>
+      </div>
+      <p class="sp-split-note">Se dividen en: <span class="sp-chip" style="--c:var(--sp-blue)">Homogéneas</span> y <span class="sp-chip" style="--c:var(--sp-mint)">Heterogéneas</span></p>
+    </section>
+
+    <!-- 8 HOMOGÉNEAS Y HETEROGÉNEAS -->
+    <section class="sp-slide" data-title="Tipos" data-name="Homogéneas y heterogéneas">
+      <span class="sp-tag" style="--c:var(--sp-pink)">Tema 2.1</span>
+      <h2 class="sp-title">Homogéneas vs <b class="m">heterogéneas</b></h2>
+      <div class="sp-tabs" id="spTabs"></div>
+      <div class="sp-cols sp-cols--lens">
+        <figure class="sp-lens">
+          <svg viewBox="0 0 340 340" aria-hidden="true">
+            <defs><clipPath id="spClip"><circle cx="170" cy="170" r="160"/></clipPath></defs>
+            <circle cx="170" cy="170" r="160" fill="#0f2740" stroke="#B6DCFE" stroke-width="6"/>
+            <g clip-path="url(#spClip)" id="spParticles"></g>
+          </svg>
+          <figcaption>🔍 Representación ilustrativa</figcaption>
+        </figure>
+        <div class="sp-text" aria-live="polite">
+          <h3 class="sp-type-h" id="spTypeH"></h3>
+          <p class="sp-lead" id="spTypeT"></p>
+          <p class="sp-card sp-example" id="spTypeE"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9 RETO -->
+    <section class="sp-slide" data-title="Reto" data-name="Reto">
+      <span class="sp-tag">Reto final</span>
+      <div class="sp-quiz-head">
+        <h2 class="sp-title">¿En qué grupo va?</h2>
+        <span class="sp-score" id="spScore"></span>
+      </div>
+      <div class="sp-quiz" id="spQuiz">
+        <div class="sp-q">
+          <span class="sp-q-em" id="spQEm" aria-hidden="true"></span>
+          <div><p class="sp-q-n" id="spQN"></p><p class="sp-q-t" id="spQT"></p></div>
+        </div>
+        <div class="sp-opts" id="spOpts"></div>
+        <p class="sp-fb" id="spFb" aria-live="polite"></p>
+        <button type="button" class="hb-btn hb-btn-primary" id="spNextQ" hidden></button>
+      </div>
+      <div class="sp-end" id="spEnd" hidden>
+        <span class="sp-end-em" aria-hidden="true">🏆</span>
+        <p class="sp-end-t" id="spEndT"></p>
+        <p class="sp-lead" id="spEndM"></p>
+        <button type="button" class="hb-btn hb-btn-primary" id="spRetry">Intentar de nuevo ↺</button>
+      </div>
+    </section>
+
+    <!-- 10 RESUMEN -->
+    <section class="sp-slide" data-title="Resumen" data-name="Resumen">
+      <span class="sp-tag">Para llevarte</span>
+      <h2 class="sp-title">Lo que <b class="y">ya sabes</b></h2>
+      <div class="sp-sum" id="spSum"></div>
+      <div class="sp-actions">
+        <button type="button" class="hb-btn hb-btn-primary" id="spRepeat">Repetir el reto</button>
+        <button type="button" class="hb-btn hb-btn-ghost" data-go="0">Volver al inicio</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Controles inferiores: discretos, para que la acción principal sea la de cada pantalla -->
+  <div class="sp-controls">
+    <button type="button" class="hb-btn hb-btn-ghost" id="spPrev" aria-label="Anterior">←<span class="sp-lbl"> Anterior</span></button>
+    <span class="sp-count" id="spCount"></span>
+    <button type="button" class="hb-btn hb-btn-ghost" id="spNext" aria-label="Siguiente"><span class="sp-lbl">Siguiente </span>→</button>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+<script src="../../scripts/hybridge-logo.js"></script>
+</body>
+</html>
