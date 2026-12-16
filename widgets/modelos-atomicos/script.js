@@ -390,7 +390,7 @@ sims.dalton = makeSim('dalton', () => 1.05, (s) => {
 
   const bw = addBtn(s.ctrl, 'Formar agua (H₂O)', () => {
     set('water'); aim();
-    s.say('<b>2 átomos de H + 1 de O = 1 molécula de agua.</b> Siempre en la misma proporción: así lo propuso Dalton.');
+    s.say('<b>2 átomos de H + 1 de O = 1 molécula de agua.</b> Siempre en la misma proporción, como decía Dalton. Él creía que era 1&nbsp;a&nbsp;1; después se supo que es 2&nbsp;a&nbsp;1.');
     timer = setTimeout(() => sparkEl(s.cv, 0.5, 0.45, 34, true), 900);
   }, false);
   const bs = addBtn(s.ctrl, 'Separar átomos', () => {
