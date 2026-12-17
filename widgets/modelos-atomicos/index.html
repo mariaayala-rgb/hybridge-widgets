@@ -5,13 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
   <title>Viaje al interior del átomo · Hybridge</title>
-  <meta name="description" content="Línea del tiempo interactiva de los modelos atómicos, de Dalton al modelo actual, con 5 simulaciones y retos.">
+  <meta name="description" content="Línea del tiempo interactiva de los modelos atómicos, versión breve: 5 modelos, 5 simulaciones y 5 retos para avanzar.">
   <link rel="canonical" href="https://mariaayala-rgb.github.io/hybridge-widgets/widgets/modelos-atomicos/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Hybridge">
   <meta property="og:locale" content="es_MX">
   <meta property="og:title" content="Viaje al interior del átomo">
-  <meta property="og:description" content="Línea del tiempo interactiva de los modelos atómicos, de Dalton al modelo actual, con 5 simulaciones y retos.">
+  <meta property="og:description" content="Línea del tiempo interactiva de los modelos atómicos, versión breve: 5 modelos, 5 simulaciones y 5 retos para avanzar.">
   <meta property="og:url" content="https://mariaayala-rgb.github.io/hybridge-widgets/widgets/modelos-atomicos/">
 
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@700;800&display=swap">
@@ -25,74 +25,70 @@
 <div class="wrap">
 
   <!-- Línea del tiempo y pestañas: las genera script.js a partir de SL -->
-  <nav class="ma-tl" id="maTl" aria-label="Línea del tiempo"><span class="ma-line" aria-hidden="true"><span id="maFill"></span></span></nav>
-  <nav class="ma-tabs" id="maTabs" aria-label="Partes de esta parada"></nav>
+  <nav class="vs-tl" id="vsTl" aria-label="Línea del tiempo"><span class="vs-line" aria-hidden="true"><span id="vsFill"></span></span></nav>
+  <nav class="vs-tabs" id="vsTabs" aria-label="Partes de esta parada"></nav>
 
-  <main class="ma-deck" id="maDeck">
+  <main class="vs-deck" id="vsDeck">
 
     <!-- PORTADA -->
-    <section class="ma-slide ma-cover" data-stop="0" data-tab="Portada" data-title="Portada">
-      <div class="ma-cover-text">
+    <section class="vs-slide vs-cover" data-stop="0" data-tab="Portada">
+      <div class="vs-cover-text">
         <hybridge-logo fill="#FFFFFF" width="120px"></hybridge-logo>
-        <h1 class="ma-title ma-title--xl">Viaje al interior del <b class="y">átomo</b></h1>
-        <h2 class="ma-cover-q">¿Cómo llegamos al modelo actual del átomo?</h2>
-        <p class="ma-sub">Un recorrido de más de 100 años</p>
-        <button type="button" class="hb-btn hb-btn-primary" data-next>Empezar →</button>
-        <p class="ma-credit">Equipo Hybridge · Ciencias Naturales, Experimentales y Tecnología I</p>
+        <span class="vs-chip">Línea del tiempo interactiva</span>
+        <h1 class="vs-title vs-title--xl">Viaje al interior del <b class="y">átomo</b></h1>
+        <h2 class="vs-cover-q">¿Cómo llegamos al modelo actual del átomo?</h2>
+        <p class="vs-sub">Un recorrido de más de 100 años</p>
+        <div class="vs-go" data-walk="Comenzar el viaje →"></div>
+        <p class="vs-credit">Equipo Hybridge · Ciencias Naturales, Experimentales y Tecnología I</p>
       </div>
-      <svg class="ma-cover-art" viewBox="20 20 360 360" aria-hidden="true">
-        <defs><radialGradient id="maNg"><stop offset="0" stop-color="#E2F897"/><stop offset="1" stop-color="#B6DCFE"/></radialGradient></defs>
-        <g class="ma-pulse"><circle cx="200" cy="200" r="26" fill="url(#maNg)"/><circle cx="190" cy="192" r="8" fill="#fff" opacity=".5"/></g>
-        <g class="ma-orb"><ellipse cx="200" cy="200" rx="165" ry="62" fill="none" stroke="#B6DCFE" stroke-width="3" opacity=".6"/><circle cx="365" cy="200" r="11" fill="#B6DCFE"/></g>
-        <g class="ma-orb ma-orb--b"><g transform="rotate(60 200 200)"><ellipse cx="200" cy="200" rx="165" ry="62" fill="none" stroke="#FFB1D2" stroke-width="3" opacity=".6"/><circle cx="365" cy="200" r="11" fill="#FFB1D2"/></g></g>
-        <g class="ma-orb ma-orb--c"><g transform="rotate(-60 200 200)"><ellipse cx="200" cy="200" rx="165" ry="62" fill="none" stroke="#A4F9C8" stroke-width="3" opacity=".6"/><circle cx="35" cy="200" r="11" fill="#A4F9C8"/></g></g>
+      <svg class="vs-cover-art" viewBox="20 20 360 360" aria-hidden="true">
+        <defs><radialGradient id="vsNg"><stop offset="0" stop-color="#E2F897"/><stop offset="1" stop-color="#B6DCFE"/></radialGradient></defs>
+        <g class="vs-pulse"><circle cx="200" cy="200" r="26" fill="url(#vsNg)"/><circle cx="190" cy="192" r="8" fill="#fff" opacity=".5"/></g>
+        <g class="vs-orb"><ellipse cx="200" cy="200" rx="165" ry="62" fill="none" stroke="#B6DCFE" stroke-width="3" opacity=".6"/><circle cx="365" cy="200" r="11" fill="#B6DCFE"/></g>
+        <g class="vs-orb vs-orb--b"><g transform="rotate(60 200 200)"><ellipse cx="200" cy="200" rx="165" ry="62" fill="none" stroke="#FFB1D2" stroke-width="3" opacity=".6"/><circle cx="365" cy="200" r="11" fill="#FFB1D2"/></g></g>
+        <g class="vs-orb vs-orb--c"><g transform="rotate(-60 200 200)"><ellipse cx="200" cy="200" rx="165" ry="62" fill="none" stroke="#A4F9C8" stroke-width="3" opacity=".6"/><circle cx="35" cy="200" r="11" fill="#A4F9C8"/></g></g>
       </svg>
     </section>
 
-    <!-- EL RECORRIDO -->
-    <section class="ma-slide" data-stop="0" data-tab="El recorrido" data-title="El recorrido">
-      <div class="ma-chips"><span class="ma-chip">Línea del tiempo interactiva</span><span class="ma-chip ma-chip--o">5 modelos · 5 simulaciones</span></div>
-      <div class="ma-text ma-mid">
-        <p>Para entender cómo hemos llegado al modelo actual del átomo, comencemos por el principio. Te invito a dar un recorrido por la historia de los diferentes modelos atómicos.</p>
-        <p>En cada parada conocerás a la persona que lo propuso, qué descubrió, un dato curioso y una simulación para experimentar tú mismo. Al final de cada parada, un reto rápido para comprobar lo que aprendiste.</p>
-        <div class="ma-road" id="maRoad"></div>
-      </div>
-      <div class="ma-go" data-walk="Comenzar el viaje →"></div>
-    </section>
-
-    <!-- Las 5 paradas (historia, simulación, ideas y reto) se insertan aquí -->
+    <!-- Los 5 modelos (modelo, simulación y reto) se insertan aquí -->
 
     <!-- RESUMEN -->
-    <section class="ma-slide" id="maSummary" data-stop="6" data-tab="Resumen" data-title="Resumen">
-      <div class="ma-chips"><span class="ma-chip">Resumen</span></div>
-      <h2 class="ma-title">Del átomo macizo a la nube de electrones</h2>
-      <p class="ma-hint">Cada modelo corrigió al anterior. Haz clic en una tarjeta para volver a esa parada.</p>
-      <div class="ma-sum" id="maSum"></div>
-    </section>
-
-    <section class="ma-slide" data-stop="6" data-tab="Para pensar" data-title="Para pensar">
-      <div class="ma-think">
-        <div class="ma-evo" id="maEvo" aria-hidden="true"></div>
-        <div class="ma-fun">
-          <h3>Para pensar</h3>
-          <p>Ningún modelo fue un “error”: cada uno explicó lo que se sabía en su época y dejó preguntas que el siguiente supo responder. Así avanza la ciencia.</p>
-        </div>
-        <button type="button" class="hb-btn hb-btn-primary" id="maHome">Volver al inicio</button>
+    <section class="vs-slide" id="vsSummary" data-stop="6" data-tab="Resumen">
+      <div class="vs-chips"><span class="vs-chip">Resumen</span></div>
+      <h2 class="vs-title">Del átomo macizo a la nube de electrones</h2>
+      <p class="vs-hint">Cada modelo corrigió al anterior. Toca una tarjeta para volver.</p>
+      <div class="vs-sum" id="vsSum"></div>
+      <div class="vs-fun">
+        <h3>Para pensar</h3>
+        <p>Ningún modelo fue un error: cada uno abrió la puerta al siguiente. <em>Así avanza la ciencia.</em></p>
       </div>
+      <button type="button" class="hb-btn hb-btn-primary vs-end" id="vsEnd">Terminar</button>
     </section>
 
   </main>
 
-  <div class="ma-controls">
-    <button type="button" class="hb-btn hb-btn-ghost" id="maPrev" aria-label="Anterior">←<span class="ma-lbl"> Anterior</span></button>
-    <span class="ma-count" id="maCount"></span>
-    <button type="button" class="hb-btn hb-btn-ghost" id="maNext" aria-label="Siguiente"><span class="ma-lbl">Siguiente </span>→</button>
+  <div class="vs-controls">
+    <button type="button" class="hb-btn hb-btn-ghost" id="vsPrev" aria-label="Anterior">←<span class="vs-lbl"> Anterior</span></button>
+    <span class="vs-count" id="vsCount"></span>
+    <button type="button" class="hb-btn hb-btn-ghost" id="vsNext" aria-label="Siguiente"><span class="vs-lbl">Siguiente </span>→</button>
   </div>
 
 </div>
 
-<!-- Lucecitas de celebración, encima de todo -->
-<canvas class="ma-fx" id="maFx" aria-hidden="true"></canvas>
+<p class="vs-toast" id="vsToast" role="status" aria-live="polite"></p>
+
+<!-- Felicitación final -->
+<div class="vs-fin" id="vsFin" role="dialog" aria-modal="true" aria-labelledby="vsFinT" hidden>
+  <div class="vs-fbox">
+    <div class="vs-fem" aria-hidden="true">🎉</div>
+    <h2 id="vsFinT">¡Felicidades!</h2>
+    <p>Actividad completada</p>
+    <button type="button" class="hb-btn hb-btn-primary" id="vsFinX">Cerrar</button>
+  </div>
+</div>
+
+<!-- Lucecitas y confeti, encima de todo -->
+<canvas class="vs-fx" id="vsFx" aria-hidden="true"></canvas>
 
 <script src="script.js"></script>
 <script src="../../scripts/hybridge-logo.js"></script>
