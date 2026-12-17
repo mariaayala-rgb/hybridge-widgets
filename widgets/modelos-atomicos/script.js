@@ -1,5 +1,6 @@
 /* =========================================================================
-   MODELOS ATÓMICOS · VIAJE AL INTERIOR DEL ÁTOMO
+   MODELOS ATÓMICOS, VERSIÓN BREVE · VIAJE AL INTERIOR DEL ÁTOMO
+   Para pasar al siguiente modelo hay que usar la simulación y acertar el reto.
    ========================================================================= */
 
 /* -------------------------------------------------------------------------
@@ -9,53 +10,53 @@
 const C = { blue: '#B6DCFE', pink: '#FFB1D2', mint: '#A4F9C8', yel: '#E2F897', lav: '#D5B8FF', navy: '#0C1821', text: '#F4F7F2', muted: '#B6C8DA' };
 
 // Una entrada por parada de la línea del tiempo. q.ok: posición de la respuesta correcta
-const SL=[
+const SL = [
 {id:'intro',y:'Inicio',n:'Comenzamos',ac:C.blue,ic:'▶'},
-{id:'dalton',y:'1808',n:'Dalton',ac:C.blue,ic:'1',
+{id:'dalton',y:'1808',n:'Dalton',ac:C.blue,ic:'1808',
  chips:['1808','Inglaterra'],title:'Modelo de Dalton',sub:'La esfera sólida e indivisible',ini:'JD',
- who:['John Dalton','1766 a 1844 · Químico y físico inglés'],
- txt:['Imagina que estamos en el siglo XIX, cuando John Dalton propuso su modelo atómico. Según Dalton, el átomo era la partícula más pequeña e indivisible de la materia. Aunque su idea era revolucionaria, hoy sabemos que el átomo es mucho más complejo.','Dalton publicó su teoría en 1808, en el libro A New System of Chemical Philosophy. Imaginó los átomos como esferas diminutas, macizas y sin partes internas, parecidas a pequeñas bolas de billar.'],
- keys:['Toda la materia está formada por átomos.','Los átomos de un mismo elemento son iguales entre sí; los de elementos distintos son diferentes.','En una reacción química los átomos se reacomodan, pero no se crean ni se destruyen.','Los compuestos se forman cuando se unen átomos en proporciones fijas, como el agua: 2 de hidrógeno por 1 de oxígeno.'],
- fun:'La palabra átomo viene del griego y significa “que no se puede dividir”. La idea la propuso el filósofo Demócrito hace unos 2 400 años, pero sin experimentos. Dalton fue quien la apoyó con mediciones. Además estudió su propia dificultad para ver ciertos colores, por eso hoy se llama daltonismo.',
- nx:'Dalton no podía explicar la electricidad de la materia: ¿por qué algunos objetos se cargan al frotarlos? Faltaba descubrir qué había dentro del átomo.',
+ who:['John Dalton', '1766 a 1844 · Químico inglés'],
+ txt:['El átomo es una <em>esfera sólida que no se puede dividir</em>, como una bola de billar.'],
+ keys:['Todo está hecho de <em>átomos</em>.', 'Cada elemento tiene sus propios átomos.', 'En una reacción los átomos <em>se reacomodan, no se destruyen</em>.'],
+ fun:'La palabra “átomo” significa <em>“sin división”</em> en griego.',
+ nx:'No explicaba la <em>electricidad</em> de la materia.',
  q:{q:'Según Dalton, ¿cómo es el átomo?',o:['Una esfera sólida e indivisible','Un núcleo con electrones alrededor','Una nube de probabilidad'],ok:0,w:'Así es. Para Dalton el átomo era una pequeña esfera maciza, sin partes más pequeñas dentro.'},
- sim:{tag:'Simulación',t:'El átomo de Dalton',h:'Intenta dividir un átomo con un clic. Luego forma agua y mira la proporción.'}},
-{id:'thomson',y:'1904',n:'Thomson',ac:C.pink,ic:'2',
+ sim:{tag:'Simulación',t:'El átomo de Dalton',h:'Intenta dividir un átomo. Luego forma agua.'}},
+{id:'thomson',y:'1904',n:'Thomson',ac:C.pink,ic:'1904',
  chips:['1897 · 1904','Inglaterra'],title:'Modelo de Thomson',sub:'El pudín de pasas',ini:'JT',
- who:['Joseph John Thomson (J. J. Thomson)','1856 a 1940 · Físico inglés · Premio Nobel de Física 1906'],
- txt:['J. J. Thomson introdujo el modelo del “pudín de pasas”. Imagina un pastel donde las pasas son electrones incrustados en una masa positiva. Este modelo fue el primero en sugerir que los átomos no eran indivisibles, ya que contenían electrones. Este descubrimiento abrió la puerta a nuevas investigaciones sobre la estructura del átomo.','En 1897, en el Laboratorio Cavendish de la Universidad de Cambridge, Thomson estudió los rayos catódicos y comprobó que estaban hechos de partículas con carga negativa, unas 1 800 veces más ligeras que un átomo de hidrógeno. En 1904 propuso su modelo del átomo.'],
- keys:['El átomo sí tiene partes: contiene electrones.','Es una esfera con carga positiva repartida por todo su volumen.','Los electrones (carga negativa) están incrustados como pasas en el pudín.','El átomo es neutro porque las cargas positivas y negativas se compensan.'],
- fun:'Thomson no buscaba un nuevo tipo de partícula: quería entender qué eran los rayos catódicos. Al ver que un imán y unas placas con carga los desviaban, se dio cuenta de que eran partículas más pequeñas que el átomo. ¡Qué sorpresa! Y su hijo, George Paget Thomson, ganó el Nobel de Física en 1937 por mostrar que el electrón también se comporta como una onda.',
- nx:'En 1909 se hizo un experimento con partículas alfa y una lámina de oro para poner a prueba este modelo. Los resultados lo pusieron en aprietos.',
+ who:['J. J. Thomson', '1856 a 1940 · Físico inglés · Nobel 1906'],
+ txt:['El átomo <em>sí tiene partes</em>: una masa positiva con <em>electrones</em> incrustados, como pasas en un pudín.'],
+ keys:['Descubrió el <em>electrón</em>, con carga negativa.', 'La masa positiva compensa a los electrones: el átomo es <em>neutro</em>.'],
+ fun:'Su hijo George también ganó un <em>Nobel de Física</em>.',
+ nx:'¿Dónde está realmente la <em>carga positiva</em>?',
  q:{q:'¿Qué partículas descubrió Thomson al estudiar los rayos catódicos?',o:['Neutrones','Electrones','Protones'],ok:1,w:'Correcto. Los rayos catódicos eran haces de electrones, partículas con carga negativa.'},
- sim:{tag:'Simulación',t:'Pudín de pasas y rayos catódicos',h:'Cambia entre las dos vistas. En el tubo, mueve el voltaje y observa hacia dónde se desvía el haz.'}},
-{id:'rutherford',y:'1911',n:'Rutherford',ac:C.mint,ic:'3',
+ sim:{tag:'Simulación',t:'Pudín de pasas y rayos catódicos',h:'Cambia de vista y mueve el voltaje.'}},
+{id:'rutherford',y:'1911',n:'Rutherford',ac:C.mint,ic:'1911',
  chips:['1909 · 1911','Inglaterra'],title:'Modelo de Rutherford',sub:'Un núcleo diminuto y mucho espacio vacío',ini:'ER',
- who:['Ernest Rutherford','1871 a 1937 · Físico nacido en Nueva Zelanda · Premio Nobel de Química 1908'],
- txt:['Ernest Rutherford, con su famoso experimento de la lámina de oro, mostró que el modelo de Thomson no era del todo correcto. Descubrió que el átomo tiene un núcleo pequeño y denso cargado positivamente, rodeado por electrones. Su modelo fue revolucionario, ya que cambió la percepción de un átomo sólido a uno con mucho espacio vacío.','El experimento lo realizaron en 1909 Hans Geiger y Ernest Marsden, colaboradores de Rutherford en la Universidad de Manchester: lanzaron partículas alfa, con carga positiva, contra una lámina de oro muy delgada. Rutherford interpretó los resultados en 1911.'],
- keys:['Casi todas las partículas alfa atravesaron la lámina: el átomo es casi todo espacio vacío.','Algunas se desviaron y muy pocas, alrededor de 1 de cada 8 000, rebotaron.','Esto solo se explica con un núcleo diminuto, denso y con carga positiva.','Los electrones se mueven alrededor del núcleo, que es unas 100 000 veces más pequeño que el átomo.'],
- fun:'Rutherford dijo que fue como disparar un proyectil enorme contra una hoja de papel de seda y que el proyectil regresara. Si el átomo fuera un estadio de futbol, el núcleo sería un grano de arena en el centro.',
- nx:'Según la física clásica, un electrón girando alrededor del núcleo iría perdiendo energía y caería hacia él. Pero los átomos no se colapsan. ¿Por qué?',
+ who:['Ernest Rutherford', '1871 a 1937 · Físico · Nobel de Química 1908'],
+ txt:['El átomo tiene un <em>núcleo diminuto con carga positiva</em> y casi todo es <em>espacio vacío</em>.'],
+ keys:['Casi todas las partículas alfa <em>atravesaron</em> la lámina de oro.', 'Muy pocas <em>rebotaron</em>: el núcleo las repelió.', 'Los electrones se mueven <em>alrededor</em> del núcleo.'],
+ fun:'Si el átomo fuera un estadio, el núcleo sería <em>un grano de arena</em>.',
+ nx:'¿Por qué los electrones <em>no caen</em> al núcleo?',
  q:{q:'Algunas partículas alfa rebotaron. ¿Qué concluyó Rutherford?',o:['Que el átomo es una esfera maciza','Que existe un núcleo pequeño, denso y positivo','Que los electrones no existen'],ok:1,w:'Eso mismo. Solo un centro muy concentrado y positivo podía hacer rebotar a las partículas alfa.'},
- sim:{tag:'Simulación',t:'Experimento de la lámina de oro',h:'Dispara partículas alfa y compara lo que esperaba Thomson con lo que pasó de verdad.'}},
-{id:'bohr',y:'1913',n:'Bohr',ac:C.yel,ic:'4',
+ sim:{tag:'Simulación',t:'Experimento de la lámina de oro',h:'Dispara partículas y compara con Thomson.'}},
+{id:'bohr',y:'1913',n:'Bohr',ac:C.yel,ic:'1913',
  chips:['1913','Dinamarca'],title:'Modelo de Bohr',sub:'Electrones en niveles de energía',ini:'NB',
- who:['Niels Henrik David Bohr','1885 a 1962 · Físico danés · Premio Nobel de Física 1922'],
- txt:['Niels Bohr refinó el modelo de Rutherford al introducir niveles de energía para los electrones. Según Bohr, los electrones orbitan el núcleo en niveles fijos, como los planetas alrededor del sol. Este modelo explicó ciertos comportamientos atómicos que no se podían explicar antes, como el espectro de emisión del hidrógeno.','En 1913 propuso que un electrón solo puede estar en ciertos niveles, nunca entre ellos. Si absorbe energía sube de nivel; cuando baja, la libera en forma de luz de un color concreto. Por eso el hidrógeno no emite un arcoíris continuo, sino unas pocas líneas de colores.'],
- keys:['Los electrones ocupan niveles de energía fijos (n = 1, 2, 3...).','En un nivel el electrón no pierde energía, así que no cae al núcleo.','Al saltar entre niveles absorbe o emite un fotón (una “partícula” de luz).','Cada salto produce un color específico: es la huella digital del elemento.'],
- fun:'El elemento 107 de la tabla periódica se llama bohrio en su honor. Y su hermano Harald ganó la medalla de plata en futbol en los Juegos Olímpicos de Londres 1908.',
- nx:'El modelo funciona muy bien para el hidrógeno, pero falla con átomos de más electrones. Además, los electrones no siguen órbitas tan definidas como pensaba Bohr.',
+ who:['Niels Bohr', '1885 a 1962 · Físico danés · Nobel 1922'],
+ txt:['Los electrones giran en <em>niveles de energía fijos</em>. Al bajar de nivel, <em>emiten luz</em>.'],
+ keys:['Cada nivel tiene una energía definida (n = 1, 2, 3...).', 'Subir <em>absorbe</em> energía; bajar la <em>emite como luz</em>.', 'Cada salto produce un <em>color</em> distinto.'],
+ fun:'El elemento <em>bohrio</em> (107) lleva su nombre.',
+ nx:'Solo funciona bien con el <em>hidrógeno</em>.',
  q:{q:'En el modelo de Bohr, ¿qué ocurre cuando un electrón baja a un nivel de menor energía?',o:['Desaparece','Emite luz (un fotón)','Se convierte en protón'],ok:1,w:'Exacto. La energía que sobra sale como luz, y su color depende de qué niveles unen el salto.'},
- sim:{tag:'Simulación',t:'El hidrógeno según Bohr',h:'Excita al electrón a un nivel y mira qué luz emite al bajar. Las líneas se acumulan en el espectro.'}},
-{id:'actual',y:'1926',n:'Modelo actual',ac:C.lav,ic:'5',
+ sim:{tag:'Simulación',t:'El hidrógeno según Bohr',h:'Elige un nivel y mira la luz que sale.'}},
+{id:'actual',y:'1926',n:'Modelo actual',ac:C.lav,ic:'1926',
  chips:['1926 · 1927','Austria · Alemania'],title:'Modelo mecánico cuántico',sub:'Nubes de probabilidad: los orbitales',ini:'ES',
- who:['Erwin Rudolf Josef Alexander Schrödinger y Werner Karl Heisenberg','Schrödinger 1887 a 1961 · Heisenberg 1901 a 1976 · Ambos ganaron el Nobel de Física'],
- txt:['En la década de 1920 se descubrió que los electrones se comportan a la vez como partículas y como ondas. En 1926 Schrödinger planteó la ecuación que describe esas ondas y en 1927 Heisenberg formuló su principio de incertidumbre.','Con ellos ya no se habla de órbitas, sino de orbitales: zonas del espacio donde es más probable encontrar al electrón. No sabemos exactamente dónde está, solo calculamos la probabilidad de que esté en cada lugar. Este es el modelo que usamos hoy.'],
- keys:['Un orbital no es una órbita: es una región de probabilidad, como una nube.','Los orbitales tienen formas distintas: esféricos (s), con dos lóbulos (p), más complejos (d).','El núcleo está formado por protones y neutrones; el neutrón lo descubrió James Chadwick en 1932.','Es la base de la química actual: explica los enlaces y la tabla periódica.'],
- fun:'Heisenberg demostró que no se puede conocer a la vez la posición y la velocidad exactas de un electrón. No es un problema de los aparatos de medición: así funciona la naturaleza.',
- nx:'Y la historia sigue: hoy los científicos exploran el interior del núcleo y las partículas que lo forman, como los quarks.',
+ who:['Schrödinger y Heisenberg', '1926 y 1927 · Físicos · Nobel de Física'],
+ txt:['Los electrones no tienen órbitas: viven en <em>nubes de probabilidad</em> llamadas <em>orbitales</em>.'],
+ keys:['Un orbital es donde es <em>más probable</em> encontrar al electrón.', 'Tienen formas distintas: <em>s, p, d</em>.', 'El núcleo tiene <em>protones y neutrones</em>.'],
+ fun:'No se puede saber a la vez <em>dónde está</em> un electrón y <em>qué tan rápido va</em>.',
+ nx:'Hoy se estudian partículas aún más pequeñas, como los <em>quarks</em>.',
  q:{q:'¿Qué es un orbital?',o:['La trayectoria circular de un electrón','Una región donde es más probable encontrar al electrón','El núcleo del átomo'],ok:1,w:'Eso es. Un orbital no marca un camino fijo, sino dónde es más probable que esté el electrón.'},
- sim:{tag:'Simulación',t:'Construye una nube de electrones',h:'Cada punto es un lugar donde se “encontró” al electrón. Con muchos puntos aparece la forma del orbital.'}},
+ sim:{tag:'Simulación',t:'Construye una nube de electrones',h:'Cada punto es una posición del electrón. Con muchos aparece la forma.'}},
 {id:'resumen',y:'Hoy',n:'Resumen',ac:C.yel,ic:'★'}
 ];
 
@@ -70,7 +71,7 @@ const HINTS = {
 
 // Aclaraciones que se suman a las instrucciones de una simulación
 const NOTES = {
-  rutherford: 'Es ilustrativa: aquí rebotan más partículas que en el experimento real, para que puedas verlas.',
+  rutherford: 'Es ilustrativa: en el experimento real rebotaban muchas menos.',
 };
 
 const SUMMARY = [
@@ -90,7 +91,7 @@ d:'<circle cx="100" cy="55" r="42" fill="#B6DCFE"/><circle cx="86" cy="42" r="12
 t:'<circle cx="100" cy="55" r="46" fill="#FFB1D2" opacity=".85"/><g fill="#0C1821"><circle cx="82" cy="40" r="5"/><circle cx="116" cy="46" r="5"/><circle cx="96" cy="68" r="5"/><circle cx="122" cy="72" r="5"/><circle cx="76" cy="66" r="5"/></g>',
 r:'<circle cx="100" cy="55" r="5" fill="#A4F9C8"/><g fill="none" stroke="#A4F9C8" stroke-width="1.5" stroke-dasharray="3 4" opacity=".6"><circle cx="100" cy="55" r="42"/></g><circle cx="142" cy="55" r="6" fill="#fff"/><circle cx="62" cy="40" r="6" fill="#fff"/>',
 b:'<circle cx="100" cy="55" r="6" fill="#E2F897"/><g fill="none" stroke="#E2F897" stroke-width="1.6" opacity=".7"><circle cx="100" cy="55" r="18"/><circle cx="100" cy="55" r="32"/><circle cx="100" cy="55" r="46"/></g><circle cx="118" cy="55" r="4" fill="#fff"/><circle cx="68" cy="55" r="4" fill="#fff"/>',
-a:'<defs><radialGradient id="maG1"><stop offset="0" stop-color="#D5B8FF" stop-opacity=".95"/><stop offset="1" stop-color="#D5B8FF" stop-opacity="0"/></radialGradient></defs><ellipse cx="100" cy="55" rx="26" ry="44" fill="url(#maG1)"/><ellipse cx="100" cy="55" rx="44" ry="26" fill="url(#maG1)" opacity=".7"/><circle cx="100" cy="55" r="4" fill="#FFB1D2"/>'};return m[k]}
+a:'<defs><radialGradient id="vsG1"><stop offset="0" stop-color="#D5B8FF" stop-opacity=".95"/><stop offset="1" stop-color="#D5B8FF" stop-opacity="0"/></radialGradient></defs><ellipse cx="100" cy="55" rx="26" ry="44" fill="url(#vsG1)"/><ellipse cx="100" cy="55" rx="44" ry="26" fill="url(#vsG1)" opacity=".7"/><circle cx="100" cy="55" r="4" fill="#FFB1D2"/>'};return m[k]}
 const WALKER=`<span class="walker"><svg viewBox="0 0 70 96"><g class="wk">
 <g class="ar1"><rect x="40" y="36" width="8" height="24" rx="4" fill="#0C1821" stroke="#B6DCFE" stroke-opacity=".5" stroke-width="1.2"/><circle cx="44" cy="61" r="4.2" fill="#F2C4A0"/></g>
 <rect x="16" y="34" width="13" height="26" rx="5" fill="#FFB1D2"/>
@@ -116,62 +117,55 @@ const $ = (id) => document.getElementById(id);
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const MODELS = SL.slice(1, 6);
 
-$('maTl').insertAdjacentHTML('beforeend', SL.map((s) => `
-  <button type="button" class="ma-node" style="--c:${s.ac}"><span class="ma-dot" aria-hidden="true">${s.ic}</span><span class="y">${s.y}</span><span class="n">${s.n}</span></button>`).join(''));
-const nodes = [...document.querySelectorAll('.ma-node')];
+$('vsTl').insertAdjacentHTML('beforeend', SL.map((s) => `
+  <button type="button" class="vs-node" style="--c:${s.ac}"><span class="vs-dot">${s.ic}</span><span class="n">${s.n}</span></button>`).join(''));
+const nodes = [...document.querySelectorAll('.vs-node')];
 
-$('maSummary').insertAdjacentHTML('beforebegin', MODELS.map((s, k) => {
+$('vsSummary').insertAdjacentHTML('beforebegin', MODELS.map((s, k) => {
   const sec = (tab, html, extra = '') =>
-    `<section class="ma-slide" data-stop="${k + 1}" data-tab="${tab}" data-title="${s.n}: ${tab}" ${extra}>${html}</section>`;
-  return sec('Historia', `
-      <div class="ma-chips">${s.chips.map((c, i) => `<span class="ma-chip${i ? ' ma-chip--o' : ''}">${c}</span>`).join('')}</div>
-      <h2 class="ma-title">${s.title}</h2>
-      <p class="ma-sub">${s.sub}</p>
-      <div class="ma-who"><span class="ma-av" aria-hidden="true">${s.ini}</span><div><b>${s.who[0]}</b><small>${s.who[1]}</small></div></div>
-      <div class="ma-text ma-story">${s.txt.map((t) => `<p>${t}</p>`).join('')}</div>`)
-  + sec('Simulación', `
-      <div class="ma-sim-h"><h2>${s.sim.t}</h2><span class="ma-chip">${s.sim.tag}</span></div>
-      <p class="ma-hint">${s.sim.h}${NOTES[s.id] ? ' ' + NOTES[s.id] : ''}</p>
-      <div class="ma-sim" id="sim-${s.id}">
-        <canvas class="ma-cv" role="img" aria-label="Simulación: ${s.sim.t}"></canvas>
-        <div class="ma-side"><div class="ma-ctrl"></div><div class="ma-msg" aria-live="polite"></div><div class="ma-stat"></div></div>
-      </div>`, `data-sim="${s.id}"`)
-  + sec('Ideas', `
-      <div class="ma-ideas">
-        <div><h3>Ideas clave</h3><ul class="ma-keys">${s.keys.map((t) => `<li><span>${t}</span></li>`).join('')}</ul></div>
-        <div class="ma-fun"><h3>Dato curioso</h3><p>${s.fun}</p></div>
+    `<section class="vs-slide" data-stop="${k + 1}" data-tab="${tab}" ${extra}>${html}</section>`;
+  return sec('Modelo', `
+      <div class="vs-chips">${s.chips.map((c, i) => `<span class="vs-chip${i ? ' vs-chip--o' : ''}">${c}</span>`).join('')}</div>
+      <h2 class="vs-title">${s.title}</h2>
+      <p class="vs-sub">${s.sub}</p>
+      <div class="vs-who"><span class="vs-av" aria-hidden="true">${s.ini}</span><div><b>${s.who[0]}</b><small>${s.who[1]}</small></div></div>
+      <div class="vs-body">
+        ${s.txt.map((t) => `<p class="vs-lead">${t}</p>`).join('')}
+        <div><h3>Ideas clave</h3><ul class="vs-keys">${s.keys.map((t) => `<li><span>${t}</span></li>`).join('')}</ul></div>
+        <div class="vs-fun"><h3>Dato curioso</h3><p>${s.fun}</p></div>
+        <p class="vs-gap"><b>¿Qué le faltaba?</b> ${s.nx}</p>
       </div>`)
+  + sec('Simulación', `
+      <div class="vs-sim-h"><h2>${s.sim.t}</h2><span class="vs-chip">${s.sim.tag}</span></div>
+      <p class="vs-hint">${s.sim.h}${NOTES[s.id] ? ' ' + NOTES[s.id] : ''}</p>
+      <div class="vs-sim" id="sim-${s.id}">
+        <canvas class="vs-cv" role="img" aria-label="Simulación: ${s.sim.t}"></canvas>
+        <div class="vs-side"><div class="vs-ctrl"></div><div class="vs-msg" aria-live="polite"></div><div class="vs-stat"></div></div>
+      </div>`, `data-sim="${s.id}"`)
   + sec('Reto', `
-      <div class="ma-quiz" data-model="${k}">
+      <div class="vs-quiz" data-model="${k}">
         <h3>Comprueba lo que aprendiste</h3>
-        <p class="ma-q">${s.q.q}</p>
-        ${s.q.o.map((o) => `<button type="button" class="ma-opt">${o}</button>`).join('')}
-        <p class="ma-why" aria-live="polite"></p>
+        <p class="vs-q">${s.q.q}</p>
+        ${s.q.o.map((o) => `<button type="button" class="vs-opt">${o}</button>`).join('')}
+        <p class="vs-why" aria-live="polite"></p>
       </div>
-      <p class="ma-gap"><b>¿Qué le faltaba?</b> ${s.nx}</p>
-      <div class="ma-go" data-walk="${k === 4 ? 'Ver resumen →' : 'Siguiente modelo →'}"></div>`);
+      <div class="vs-req"><span>Para avanzar:</span><button type="button" data-need="sim">Prueba la simulación</button><button type="button" data-need="quiz">Acierta el reto</button></div>
+      <div class="vs-go" data-walk="${k === 4 ? 'Ver resumen →' : 'Siguiente modelo →'}"></div>`);
 }).join(''));
 
-const slides = [...document.querySelectorAll('.ma-slide')];
+const slides = [...document.querySelectorAll('.vs-slide')];
 const stopOf = (i) => +slides[i].dataset.stop;
 const firstOf = (stop) => slides.findIndex((s) => +s.dataset.stop === stop);
 const goStop = (stop) => go(firstOf(stop));
 
-$('maRoad').innerHTML = MODELS.map((m, k) =>
-  `<button type="button" style="--c:${m.ac}" data-stop-go="${k + 1}">${m.y} · ${m.n}</button>`).join('');
-
-$('maSum').innerHTML = SUMMARY.map((s, k) => `
-  <button type="button" class="ma-sc" style="--c:${MODELS[k].ac}" data-stop-go="${k + 1}">
+$('vsSum').innerHTML = SUMMARY.map((s, k) => `
+  <button type="button" class="vs-sc" style="--c:${MODELS[k].ac}" data-stop-go="${k + 1}">
     <svg viewBox="45 0 110 110" aria-hidden="true">${svgModel(s.k)}</svg>
     <span><span class="yr">${MODELS[k].y}</span><b>${s.who}</b><small>${s.one}</small></span>
   </button>`).join('');
-// Otro id para el degradado: repetido, la nube no se dibuja si la otra pantalla está oculta
-$('maEvo').innerHTML = SUMMARY.map((s) => `<svg viewBox="45 0 110 110">${svgModel(s.k).replaceAll('maG1', 'maG2')}</svg>`).join('<span>→</span>');
 
 nodes.forEach((n, i) => n.addEventListener('click', () => goStop(i)));
 document.querySelectorAll('[data-stop-go]').forEach((b) => b.addEventListener('click', () => goStop(+b.dataset.stopGo)));
-$('maHome').addEventListener('click', () => go(0));
-document.querySelector('[data-next]').addEventListener('click', () => go(1));
 
 // El estudiante corre y luego se avanza, salvo que el alumno ya haya cambiado de pantalla
 document.querySelectorAll('[data-walk]').forEach((box) => {
@@ -180,6 +174,7 @@ document.querySelectorAll('[data-walk]').forEach((box) => {
   box.querySelector('.walker').setAttribute('aria-hidden', 'true');
   b.addEventListener('click', () => {
     if (box.classList.contains('is-run')) return;
+    if (!canGo(stopOf(current + 1))) { blocked(); return; }
     const from = current;
     box.classList.add('is-run');
     sparkEl(b, 0.5, 0.5, 26);
@@ -194,7 +189,7 @@ document.querySelectorAll('[data-walk]').forEach((box) => {
    LUCECITAS DE CELEBRACIÓN
    ------------------------------------------------------------------------- */
 
-const fx = $('maFx');
+const fx = $('vsFx');
 const fc = fx.getContext('2d');
 let sparks = [];
 let fxOn = false;
@@ -218,6 +213,16 @@ function spark(x, y, n, big) {
   requestAnimationFrame(fxLoop);
 }
 
+function confetti() {
+  if (calm) return;
+  const pal = [C.blue, C.pink, C.mint, C.yel, C.lav, '#ffffff'];
+  spark(innerWidth / 2, innerHeight / 2, 40, true);
+  for (let i = 0; i < 160; i++) {
+    sparks.push({ paper: true, x: Math.random() * innerWidth, y: -20 - Math.random() * innerHeight * 0.9, v: 140 + Math.random() * 220,
+      l: 0, L: 12, sw: Math.random() * 6, sa: 1 + Math.random() * 2.5, w: 7 + Math.random() * 8, h: 4 + Math.random() * 7, r: Math.random() * 6, vr: (Math.random() - 0.5) * 10, c: pal[i % pal.length] });
+  }
+}
+
 function sparkEl(el, px, py, n, big) {
   const r = el.getBoundingClientRect();
   spark(r.left + r.width * px, r.top + r.height * py, n, big);
@@ -227,8 +232,17 @@ function fxLoop(t) {
   const dt = Math.min(0.05, Math.max(0, (t - fxLast) / 1000));
   fxLast = t;
   fc.clearRect(0, 0, innerWidth, innerHeight);
-  sparks = sparks.filter((p) => (p.l += dt) < p.L);
+  sparks = sparks.filter((p) => (p.l += dt) < p.L && p.y < innerHeight + 30);
   sparks.forEach((p) => {
+    if (p.paper) {
+      p.y += p.v * dt; p.sw += p.sa * dt; p.x += Math.sin(p.sw) * 50 * dt; p.r += p.vr * dt;
+      fc.save();
+      fc.globalAlpha = 1; fc.shadowBlur = 0; fc.fillStyle = p.c;
+      fc.translate(p.x, p.y); fc.rotate(p.r); fc.scale(1, Math.cos(p.sw * 2));
+      fc.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      fc.restore();
+      return;
+    }
     p.vy += 260 * dt; p.vx *= 0.985; p.x += p.vx * dt; p.y += p.vy * dt;
     const k = 1 - p.l / p.L;
     fc.globalAlpha = k * (0.6 + 0.4 * Math.sin(p.l * 18 + p.r));
@@ -250,20 +264,91 @@ function fxLoop(t) {
 }
 
 /* -------------------------------------------------------------------------
+   CANDADOS: simulación y reto de cada modelo
+   ------------------------------------------------------------------------- */
+
+const done = { sim: {}, quiz: {} };
+const complete = (stop) => done.sim[SL[stop].id] && done.quiz[SL[stop].id];
+// Primer modelo sin completar; si no queda ninguno, todo está abierto
+const firstOpen = () => [1, 2, 3, 4, 5].find((k) => !complete(k)) || SL.length;
+const canGo = (stop) => stop <= firstOpen();
+
+let toastTimer = 0;
+function blocked() {
+  const stop = firstOpen(), id = SL[stop].id, need = [];
+  if (!done.sim[id]) need.push('prueba la simulación');
+  if (!done.quiz[id]) need.push('acierta el reto');
+  $('vsToast').textContent = `Para avanzar, ${need.join(' y ')}${stopOf(current) === stop ? '' : ' de ' + SL[stop].n}.`;
+  $('vsToast').classList.add('is-on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $('vsToast').classList.remove('is-on'), 2600);
+  const req = slides[current].querySelector('.vs-req');
+  if (req && !calm) req.animate([0, -7, 7, -7, 7, 0].map((x) => ({ transform: `translateX(${x}px)` })), 500);
+}
+
+function refresh() {
+  MODELS.forEach((m, k) => {
+    slides.filter((s) => +s.dataset.stop === k + 1).forEach((s) => {
+      s.classList.toggle('is-solved', !!complete(k + 1));
+      const walk = s.querySelector('.vs-go .hb-btn');
+      if (walk) walk.classList.toggle('is-lock', !complete(k + 1));
+      s.querySelectorAll('[data-need]').forEach((b) => b.classList.toggle('is-ok', !!done[b.dataset.need][m.id]));
+    });
+  });
+  nodes.forEach((n, k) => n.classList.toggle('is-lock', !canGo(k)));
+  [...$('vsTabs').children].forEach((b) => {
+    const kind = { 'Simulación': 'sim', 'Reto': 'quiz' }[b.dataset.tab];
+    b.classList.toggle('is-ok', !!(kind && done[kind][SL[stopOf(current)].id]));
+  });
+  $('vsNext').classList.toggle('is-lock', current < slides.length - 1 && !canGo(stopOf(current + 1)));
+}
+
+function achieve(kind, id) {
+  if (done[kind][id]) return;
+  done[kind][id] = true;
+  refresh();
+}
+
+MODELS.forEach((m) => ['click', 'input'].forEach((ev) => $('sim-' + m.id).addEventListener(ev, (e) => {
+  if (e.target.closest('.vs-cv, .vs-btn, input')) achieve('sim', m.id);
+})));
+document.querySelectorAll('[data-need]').forEach((b) => b.addEventListener('click', () =>
+  go(firstOf(stopOf(current)) + (b.dataset.need === 'sim' ? 1 : 2))));
+
+/* -------------------------------------------------------------------------
+   FELICITACIÓN FINAL
+   ------------------------------------------------------------------------- */
+
+function closeEnd() {
+  $('vsFin').hidden = true;
+  document.querySelector('.wrap').inert = false;
+  $('vsEnd').focus({ preventScroll: true });
+}
+$('vsEnd').addEventListener('click', () => {
+  $('vsFin').hidden = false;
+  document.querySelector('.wrap').inert = true;
+  $('vsFinX').focus({ preventScroll: true });
+  confetti();
+});
+$('vsFinX').addEventListener('click', closeEnd);
+$('vsFin').addEventListener('click', (e) => { if (e.target === $('vsFin')) closeEnd(); });
+
+/* -------------------------------------------------------------------------
    RETOS
    ------------------------------------------------------------------------- */
 
-document.querySelectorAll('.ma-quiz').forEach((box) => {
+document.querySelectorAll('.vs-quiz').forEach((box) => {
   const m = MODELS[+box.dataset.model];
-  const opts = [...box.querySelectorAll('.ma-opt')];
-  const why = box.querySelector('.ma-why');
+  const opts = [...box.querySelectorAll('.vs-opt')];
+  const why = box.querySelector('.vs-why');
   opts.forEach((b, k) => b.addEventListener('click', () => {
     const ok = k === m.q.ok;
     opts.forEach((o) => o.classList.remove('is-ok', 'is-bad'));
     b.classList.add(ok ? 'is-ok' : 'is-bad');
     why.innerHTML = ok ? `<b>¡Muy bien!</b> ${m.q.w}` : `<b>Casi.</b> ${HINTS[m.id][k]} Inténtalo de nuevo.`;
-    box.closest('.ma-slide').classList.toggle('is-solved', ok);
-    if (ok) sparkEl(b, 0.5, 0.5, 38, true);
+    if (!ok) return;
+    achieve('quiz', m.id);
+    sparkEl(b, 0.5, 0.5, 38, true);
   }));
 });
 
@@ -275,7 +360,7 @@ document.querySelectorAll('.ma-quiz').forEach((box) => {
 
 function makeSim(id, ratio, build) {
   const host = $('sim-' + id), cv = host.querySelector('canvas'), ctx = cv.getContext('2d');
-  const s = { cv, ctx, W: 0, H: 0, ctrl: host.querySelector('.ma-ctrl'), stat: host.querySelector('.ma-stat'), msg: host.querySelector('.ma-msg') };
+  const s = { cv, ctx, W: 0, H: 0, ctrl: host.querySelector('.vs-ctrl'), stat: host.querySelector('.vs-stat'), msg: host.querySelector('.vs-msg') };
   s.small = () => s.W < 300;
   s.say = (html) => { if (s.msg.innerHTML !== html) s.msg.innerHTML = html; };
   s.stats = (rows) => {
@@ -314,7 +399,7 @@ function makeSim(id, ratio, build) {
 function addBtn(p, t, f, on) {
   const b = document.createElement('button');
   b.type = 'button';
-  b.className = 'ma-btn';
+  b.className = 'vs-btn';
   b.textContent = t;
   if (on !== undefined) b.setAttribute('aria-pressed', on);
   b.addEventListener('click', f);
@@ -325,7 +410,7 @@ const press = (b, on) => b.setAttribute('aria-pressed', on);
 
 function addRange(p, label, min, max, val, f) {
   const d = document.createElement('label');
-  d.className = 'ma-rng';
+  d.className = 'vs-rng';
   d.innerHTML = `${label} <input type="range" min="${min}" max="${max}" value="${val}"><output>${val}</output>`;
   const i = d.querySelector('input'), o = d.querySelector('output');
   i.addEventListener('input', () => { o.textContent = i.value; f(+i.value); });
@@ -385,12 +470,12 @@ sims.dalton = makeSim('dalton', () => 1.05, (s) => {
   const count = () => s.stats([['Átomos de hidrógeno', 6], ['Átomos de oxígeno', 3], ['Moléculas de agua', mode === 'water' ? 3 : 0]]);
   function hit(b) {
     b.sh = 0.6;
-    s.say(`<b>¡No se puede!</b> Para Dalton, el átomo de ${b.t === 'H' ? 'hidrógeno' : 'oxígeno'} es una esfera sólida: no tiene partes más pequeñas.`);
+    s.say(`<b>¡No se puede!</b> Para Dalton, el átomo de ${b.t === 'H' ? 'hidrógeno' : 'oxígeno'} es una esfera sólida.`);
   }
 
   const bw = addBtn(s.ctrl, 'Formar agua (H₂O)', () => {
     set('water'); aim();
-    s.say('<b>2 átomos de H + 1 de O = 1 molécula de agua.</b> Siempre en la misma proporción, como decía Dalton. Él creía que era 1&nbsp;a&nbsp;1; después se supo que es 2&nbsp;a&nbsp;1.');
+    s.say('<b>2 átomos de H + 1 de O = 1 molécula de agua.</b>');
     timer = setTimeout(() => sparkEl(s.cv, 0.5, 0.45, 34, true), 900);
   }, false);
   const bs = addBtn(s.ctrl, 'Separar átomos', () => {
@@ -464,9 +549,9 @@ sims.thomson = makeSim('thomson', () => 1.05, (s) => {
     r1.hidden = !p; r2.hidden = p; s.stat.hidden = !p;
     if (p) {
       s.stats([['Cargas negativas (electrones)', '−' + N], ['Cargas positivas (masa)', '+' + N], ['Carga total', 0]]);
-      s.say('<b>Átomo neutro:</b> la masa positiva compensa a los electrones. Agrega o quita electrones y la carga positiva se ajusta.');
-    } else if (volt === 0) s.say('<b>Sin voltaje:</b> el haz va derecho hacia la pantalla.');
-    else s.say(`<b>El haz se desvía hacia la placa ${volt > 0 ? 'superior (positiva)' : 'inferior (positiva)'}.</b> Eso muestra que las partículas tienen carga negativa: son los electrones.`);
+      s.say('<b>Átomo neutro:</b> las cargas + y − son iguales.');
+    } else if (volt === 0) s.say('<b>Sin voltaje:</b> el haz va derecho.');
+    else s.say(`<b>El haz se desvía hacia la placa positiva.</b> Son electrones (carga −).`);
   }
   info();
 
@@ -555,10 +640,10 @@ sims.rutherford = makeSim('rutherford', () => 1.05, (s) => {
   function set(m) {
     mode = m; press(b1, m === 'real'); press(b2, m === 'thomson');
     layout();
-    s.say(m === 'real' ? '<b>Resultado real:</b> casi todas atraviesan, algunas se desvían y unas pocas ¡rebotan! Tiene que haber un núcleo.'
-      : '<b>Predicción de Thomson:</b> la carga positiva está repartida, así que todas las partículas deberían atravesar casi sin desviarse.');
+    s.say(m === 'real' ? '<b>Resultado real:</b> casi todas pasan y unas pocas rebotan. ¡Hay un núcleo!'
+      : '<b>Predicción de Thomson:</b> todas deberían atravesar sin desviarse.');
   }
-  s.say('<b>Observa:</b> las partículas alfa salen de la izquierda hacia la lámina de oro. Cambia a la vista de Thomson para comparar.');
+  s.say('<b>Observa:</b> las partículas alfa van hacia la lámina de oro.');
 
   const fire = () => alphas.push({ x: 34, y: 30 + Math.random() * (s.H - 60), a: (Math.random() - 0.5) * (mode === 'thomson' ? 0.05 : 0), turn: 0, trail: [], done: new Set() });
   function end(a) {
@@ -629,7 +714,7 @@ sims.rutherford = makeSim('rutherford', () => 1.05, (s) => {
 sims.bohr = makeSim('bohr', (w) => (w < 300 ? 1.9 : 1.12), (s) => {
   const { ctx } = s;
   const LINES = [656.3, 486.1, 434.0, 410.2];
-  const START = '<b>Elige un nivel.</b> El electrón absorbe energía, sube y luego baja emitiendo luz.';
+  const START = '<b>Elige un nivel</b> y mira la luz que sale.';
   const En = (n) => -13.6 / (n * n);
   let lev = 1, er = 0, ang = 0, busy = false, photons = [], lines = [], run = 0, L = {};
 
@@ -668,7 +753,7 @@ sims.bohr = makeSim('bohr', (w) => (w < 300 ? 1.9 : 1.12), (s) => {
     s.say('El electrón absorbe energía...');
     photons.push({ into: true, x: 6, y: L.cy + 40, done() {
       lev = n;
-      s.say(`<b>Sube al nivel n = ${n}.</b> Está excitado y no se queda ahí mucho tiempo.`);
+      s.say(`<b>Sube al nivel n = ${n}.</b> Está excitado.`);
       later(() => fall(n), 1500);
     } });
   }
@@ -677,9 +762,8 @@ sims.bohr = makeSim('bohr', (w) => (w < 300 ? 1.9 : 1.12), (s) => {
     const w = 91.13 / (1 / (nf * nf) - 1 / (ni * ni)), vis = w >= 380 && w <= 750;
     lev = nf;
     photons.push({ x: L.cx + Math.cos(ang) * L.k * ni, y: L.cy + Math.sin(ang) * L.k * ni, a: ang, c: vis ? wl(w) : '#9aa7b4' });
-    const kind = vis ? `Es luz ${hue(w)} de ${Math.round(w)} nm: aparece en el espectro.`
-      : w < 380 ? `Es luz ultravioleta (${Math.round(w)} nm): no la vemos.` : `Es luz infrarroja (${Math.round(w)} nm): no la vemos.`;
-    s.say(`<b>Baja de n = ${ni} a n = ${nf}</b> y emite un fotón de ${(En(ni) - En(nf)).toFixed(2)} eV. ${kind}`);
+    const kind = vis ? hue(w) : (w < 380 ? 'ultravioleta' : 'infrarroja') + ' (no se ve)';
+    s.say(`<b>Baja de n = ${ni} a n = ${nf}</b> y emite luz ${kind}.`);
     if (vis) later(() => { lines.push({ w, c: wl(w) }); sparkEl(s.cv, X(w) / s.W, (L.sy + 15) / s.H, 22); }, 700);
     if (nf > 1) later(() => fall(nf), 2600);
     else later(() => lock(false), 1500);
@@ -768,9 +852,9 @@ sims.bohr = makeSim('bohr', (w) => (w < 300 ? 1.9 : 1.12), (s) => {
 sims.actual = makeSim('actual', () => 1.05, (s) => {
   const { ctx } = s, MAX = 7000, TILT = 0.45, P = new Float32Array(MAX * 3);
   const ORB = {
-    '1s': { t: 'Orbital 1s', d: 'Una esfera: la nube es más densa cerca del núcleo.', sc: 75, far: 4, c: '226,248,151' },
-    '2p': { t: 'Orbital 2p', d: 'Dos lóbulos a los lados del núcleo, con un punto en el centro donde casi nunca está.', sc: 29, far: 12, c: '164,249,200' },
-    '3d': { t: 'Orbital 3d', d: 'Dos lóbulos grandes y un anillo alrededor: una forma más compleja.', sc: 15, far: 25, c: '213,184,255' },
+    '1s': { t: 'Orbital 1s', d: 'Una esfera, más densa cerca del núcleo.', sc: 75, far: 4, c: '226,248,151' },
+    '2p': { t: 'Orbital 2p', d: 'Dos lóbulos a los lados del núcleo.', sc: 29, far: 12, c: '164,249,200' },
+    '3d': { t: 'Orbital 3d', d: 'Dos lóbulos y un anillo.', sc: 15, far: 25, c: '213,184,255' },
   };
   const seen = {};
   let orb = '1s', n = 0, ang = 0, play = true, drag = null;
@@ -787,7 +871,7 @@ sims.actual = makeSim('actual', () => 1.05, (s) => {
       P.set([r * sn * Math.cos(ph), r * c, r * sn * Math.sin(ph)], n * 3);
     }
   }
-  const info = () => s.say(`<b>${ORB[orb].t}.</b> ${ORB[orb].d} Los puntos son lugares donde se “encontró” al electrón; la nube es solo probabilidad.`);
+  const info = () => s.say(`<b>${ORB[orb].t}.</b> ${ORB[orb].d}`);
   const tabs = Object.keys(ORB).map((o) => addBtn(s.ctrl, o, () => { orb = o; n = 0; tabs.forEach((b) => press(b, b.textContent === o)); info(); }, o === orb));
   addBtn(s.ctrl, '+ 500 puntos', () => add(500));
   const bp = addBtn(s.ctrl, 'Pausar', () => { play = !play; bp.textContent = play ? 'Pausar' : 'Reanudar'; });
@@ -807,7 +891,7 @@ sims.actual = makeSim('actual', () => 1.05, (s) => {
       if (n >= 2000 && !seen[orb]) {
         seen[orb] = true;
         sparkEl(s.cv, 0.5, 0.5, 40, true);
-        s.say('<b>¡Ya se ve la forma del orbital!</b> Muchas posiciones juntas dibujan la nube de probabilidad.');
+        s.say('<b>¡Ya se ve la forma del orbital!</b>');
       }
       s.stats([['Posiciones registradas', n], ['Orbital', orb]]);
       paintBg(s, '#0b1a27');
@@ -843,12 +927,14 @@ function loop(t) {
 
 function go(i) {
   if (i < 0 || i >= slides.length) return;
+  if (!canGo(stopOf(i))) { blocked(); return; }
   const dir = i >= current ? 'enter-next' : 'enter-prev', s = slides[i], stop = stopOf(i);
   slides.forEach((e) => e.classList.remove('is-active', 'enter-next', 'enter-prev'));
   current = i;
   document.documentElement.style.setProperty('--ac', SL[stop].ac);
   s.classList.add('is-active', dir);
   sparks = [];
+  $('vsToast').classList.remove('is-on');
   s.scrollTop = 0;   // nunca window.scrollTo: movería la página del Hub
 
   nodes.forEach((n, k) => {
@@ -856,20 +942,22 @@ function go(i) {
     n.classList.toggle('is-done', k < stop);
     if (k === stop) n.setAttribute('aria-current', 'step'); else n.removeAttribute('aria-current');
   });
-  $('maFill').style.width = stop / (SL.length - 1) * 100 + '%';
-  $('maTl').scrollLeft = nodes[stop].offsetLeft - $('maTl').clientWidth / 2 + nodes[stop].offsetWidth / 2;
+  $('vsFill').style.width = stop / (SL.length - 1) * 100 + '%';
+  $('vsTl').scrollLeft = nodes[stop].offsetLeft - $('vsTl').clientWidth / 2 + nodes[stop].offsetWidth / 2;
+
 
   const group = slides.filter((e) => +e.dataset.stop === stop), first = slides.indexOf(group[0]);
-  $('maTabs').innerHTML = group.map((e, k) =>
-    `<button type="button" class="ma-tab${first + k === i ? ' is-active' : ''}" ${first + k === i ? 'aria-current="true"' : ''}>${e.dataset.tab}</button>`).join('');
-  [...$('maTabs').children].forEach((b, k) => b.addEventListener('click', () => {
+  $('vsTabs').hidden = group.length < 2;
+  $('vsTabs').innerHTML = group.map((e, k) =>
+    `<button type="button" class="vs-tab${first + k === i ? ' is-active' : ''}" data-tab="${e.dataset.tab}" ${first + k === i ? 'aria-current="true"' : ''}>${e.dataset.tab}</button>`).join('');
+  [...$('vsTabs').children].forEach((b, k) => b.addEventListener('click', () => {
     go(first + k);
-    $('maTabs').children[k].focus({ preventScroll: true });   // las pestañas se vuelven a dibujar
+    $('vsTabs').children[k].focus({ preventScroll: true });   // las pestañas se vuelven a dibujar
   }));
 
-  $('maCount').textContent = `${i + 1} / ${slides.length}`;
-  $('maPrev').disabled = i === 0;
-  $('maNext').disabled = i === slides.length - 1;
+  $('vsCount').textContent = `${i + 1} / ${slides.length}`;
+  $('vsPrev').disabled = i === 0;
+  $('vsNext').disabled = i === slides.length - 1;
 
   const next = sims[s.dataset.sim] || null;
   if (active && active !== next && active.leave) active.leave();
@@ -877,11 +965,13 @@ function go(i) {
   active = next;
   if (next) next.fit();
   if (start) { last = performance.now(); requestAnimationFrame(loop); }
+  refresh();
 }
 
-$('maPrev').addEventListener('click', () => go(current - 1));
-$('maNext').addEventListener('click', () => go(current + 1));
+$('vsPrev').addEventListener('click', () => go(current - 1));
+$('vsNext').addEventListener('click', () => go(current + 1));
 document.addEventListener('keydown', (e) => {
+  if (!$('vsFin').hidden) { if (e.key === 'Escape') closeEnd(); return; }
   if (e.target.matches('input, textarea, select')) return;
   if (e.key === 'ArrowRight') go(current + 1);
   if (e.key === 'ArrowLeft') go(current - 1);
