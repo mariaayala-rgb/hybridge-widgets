@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Construye tu átomo · Hybridge</title>
+  <meta name="description" content="Agrega protones, neutrones y electrones hasta construir átomos neutros de helio, litio, carbono y oxígeno.">
+  <link rel="canonical" href="https://mariaayala-rgb.github.io/hybridge-widgets/widgets/construye-tu-atomo/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hybridge">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="Construye tu átomo">
+  <meta property="og:description" content="Agrega protones, neutrones y electrones hasta construir átomos neutros de helio, litio, carbono y oxígeno.">
+  <meta property="og:url" content="https://mariaayala-rgb.github.io/hybridge-widgets/widgets/construye-tu-atomo/">
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@700;800&display=swap">
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/components.css">
+  <link rel="stylesheet" href="widget.css">
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- Los átomos los agrega script.js a partir de ATOMS -->
+  <nav class="ct-tabs" id="ctTabs" aria-label="Átomos por construir">
+    <button type="button" class="ct-tab">Inicio</button>
+  </nav>
+
+  <main class="ct-deck">
+
+    <!-- PORTADA -->
+    <section class="ct-slide ct-cover" id="ctCover">
+      <div class="ct-cover-text">
+        <hybridge-logo fill="#0C1821" width="120px"></hybridge-logo>
+        <h1 class="ct-title ct-title--xl">Construye tu átomo</h1>
+        <p class="ct-sub">Agrega o quita partículas hasta cumplir los dos números.</p>
+        <button type="button" class="hb-btn hb-btn-primary" id="ctStart">Empezar →</button>
+      </div>
+      <svg class="ct-art" viewBox="0 0 300 300" aria-hidden="true">
+        <defs>
+          <radialGradient id="ctGp" cx=".32" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#FF5FA2"/><stop offset="1" stop-color="#993961"/></radialGradient>
+          <radialGradient id="ctGn" cx=".32" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#4A9BE0"/><stop offset="1" stop-color="#2C5D86"/></radialGradient>
+          <radialGradient id="ctGe" cx=".32" cy=".3" r=".8"><stop offset="0" stop-color="#fff"/><stop offset=".3" stop-color="#2BC98A"/><stop offset="1" stop-color="#197852"/></radialGradient>
+        </defs>
+        <g fill="none" stroke="#2BC98A" stroke-opacity=".6" stroke-width="2">
+          <ellipse cx="150" cy="150" rx="130" ry="48" transform="rotate(35 150 150)"/>
+          <ellipse cx="150" cy="150" rx="130" ry="48" transform="rotate(-35 150 150)"/>
+        </g>
+        <g class="ct-nuc">
+          <circle cx="164" cy="136" r="20" fill="url(#ctGn)"/><circle cx="136" cy="138" r="20" fill="url(#ctGp)"/>
+          <circle cx="138" cy="163" r="20" fill="url(#ctGn)"/><circle cx="163" cy="162" r="20" fill="url(#ctGp)"/>
+          <g fill="#fff" font-family="DM Sans, sans-serif" font-weight="800" font-size="22" text-anchor="middle"><text x="136" y="145">+</text><text x="163" y="169">+</text></g>
+        </g>
+        <g transform="rotate(35 150 150)"><circle class="ct-e" r="11" fill="url(#ctGe)"/></g>
+        <g transform="rotate(-35 150 150)"><circle class="ct-e ct-e--b" r="11" fill="url(#ctGe)"/></g>
+      </svg>
+      <p class="ct-credit">Equipo Hybridge · Simulación didáctica, no está a escala real</p>
+    </section>
+
+    <!-- ACTIVIDAD: la misma pantalla sirve para los cuatro átomos -->
+    <section class="ct-slide" id="ctLab">
+      <div class="ct-head">
+        <h2 class="ct-title" id="ctName"></h2>
+        <p class="ct-hint">Agrega o quita partículas hasta cumplir los dos números.</p>
+      </div>
+
+      <div class="ct-grid">
+        <div class="ct-goal">
+          <div class="ct-num"><small>Número atómico</small><strong id="ctZ"></strong><span>Cuántos <b>protones</b> tiene.</span></div>
+          <div class="ct-num"><small>Número de masa</small><strong id="ctA"></strong><span><b>Protones + neutrones</b> juntos.</span></div>
+        </div>
+
+        <div class="ct-stage">
+          <canvas id="ctCv" role="img" aria-label="Átomo en 3D con las partículas que agregas"></canvas>
+          <div class="ct-banner" id="ctBanner" role="status"><b id="ctWin"></b><button type="button" class="hb-btn hb-btn-primary" id="ctNext"></button></div>
+        </div>
+
+        <div class="ct-panel">
+          <div class="ct-rows" id="ctRows"></div>
+          <p class="ct-tip">Un átomo neutro tiene <b>los mismos electrones que protones</b>. Carga total: <span class="ct-charge" id="ctQ">0</span></p>
+          <div class="ct-acts">
+            <button type="button" class="hb-btn hb-btn-ghost" id="ctHintBtn">Pista</button>
+            <button type="button" class="hb-btn hb-btn-ghost" id="ctReset">Reiniciar</button>
+          </div>
+          <p class="ct-clue" id="ctClue" aria-live="polite"></p>
+        </div>
+      </div>
+
+      <p class="ct-credit">Simulación didáctica, no está a escala real</p>
+    </section>
+
+  </main>
+</div>
+
+<!-- Lucecitas de celebración, encima de todo -->
+<canvas class="ct-fx" id="ctFx" aria-hidden="true"></canvas>
+
+<script src="script.js"></script>
+<script src="../../scripts/hybridge-logo.js"></script>
+</body>
+</html>
