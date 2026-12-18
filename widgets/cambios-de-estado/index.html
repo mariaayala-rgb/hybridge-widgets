@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Cambios de estado · Hybridge</title>
+  <meta name="description" content="Acompaña a Partí, la partícula: experimenta con la fusión, la solidificación, la evaporación, la condensación y la sublimación, y supera el reto de verdadero o falso.">
+  <link rel="canonical" href="https://mariaayala-rgb.github.io/hybridge-widgets/widgets/cambios-de-estado/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hybridge">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="Cambios de estado">
+  <meta property="og:description" content="5 cambios de estado con simulación de partículas y un reto final.">
+  <meta property="og:url" content="https://mariaayala-rgb.github.io/hybridge-widgets/widgets/cambios-de-estado/">
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/components.css">
+  <link rel="stylesheet" href="widget.css">
+</head>
+<body>
+
+<canvas class="ce-bg" id="ceBg" aria-hidden="true"></canvas>
+<svg class="ce-defs" aria-hidden="true"><defs>
+  <linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#E2F897"/><stop offset="1" stop-color="#A4F9C8"/></linearGradient>
+</defs></svg>
+
+<div class="wrap" id="ceApp">
+
+  <!-- Riel del viaje: Partí camina hasta la pantalla actual -->
+  <nav class="ce-rail" id="ceRail" aria-label="Pantallas">
+    <div class="ce-track"><div class="ce-fill" id="ceFill"></div></div>
+    <div class="ce-mascot" id="ceMascot" aria-hidden="true"></div>
+  </nav>
+
+  <main class="ce-deck" id="ceDeck">
+
+    <!-- PORTADA -->
+    <section class="ce-slide ce-cover" data-title="Inicio">
+      <hybridge-logo class="ce-logo" fill="#FFFFFF" width="110px"></hybridge-logo>
+      <span class="ce-eyebrow ce-up">Lección interactiva</span>
+      <h1 class="ce-h1 ce-up" style="--d:.08s">Cambios de estado</h1>
+      <p class="ce-lead ce-up" style="--d:.16s">Acompaña a Partí, la partícula, en un viaje por la materia. Verás 5 cambios de estado, jugarás con las partículas y superarás un reto.</p>
+      <div class="ce-herodiag ce-up" style="--d:.24s" id="ceHeroDiag"></div>
+      <button type="button" class="ce-bigbtn ce-up" style="--d:.32s" id="ceStart">Empezar el viaje →</button>
+    </section>
+
+    <!-- Aquí el script agrega una pantalla por cada cambio de estado -->
+
+    <!-- RETO -->
+    <section class="ce-slide" data-title="Reto" id="ceReto">
+      <div class="ce-card" style="--ac:#FFD36B">
+        <div class="ce-card-h"><span class="ce-num">?</span><h2>¡Reto!</h2><span class="ce-chips"><b class="ce-chip">Verdadero o falso</b></span></div>
+        <div class="ce-q">
+          <div class="ce-qprog" id="ceQprog" aria-hidden="true"></div>
+          <p class="ce-qn" id="ceQn"></p>
+          <p class="ce-qt" id="ceQt"></p>
+          <div class="ce-tf">
+            <button type="button" class="ce-tfb is-v" id="ceBt">Verdadero ✓</button>
+            <button type="button" class="ce-tfb is-f" id="ceBf">Falso ✗</button>
+          </div>
+          <div class="ce-fb" id="ceFb" aria-live="polite"></div>
+          <button type="button" class="ce-next" id="ceQnext" hidden>Siguiente pregunta</button>
+          <p class="ce-why" id="ceRetoMsg" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL -->
+    <section class="ce-slide ce-final" data-title="Final" id="ceFinal">
+      <span class="ce-eyebrow">¡Reto superado!</span>
+      <h1 class="ce-h1">¡Lección completada!</h1>
+      <p class="ce-lead" id="ceStat" aria-live="polite"></p>
+      <div class="ce-finaldiag" id="ceFinalDiag"></div>
+      <div class="ce-sum" id="ceSum"></div>
+      <button type="button" class="ce-bigbtn" id="ceAgain">Volver a empezar ↺</button>
+    </section>
+
+  </main>
+
+  <div class="ce-controls">
+    <button type="button" class="ce-nb" id="cePrev" aria-label="Anterior">←<span class="ce-lbl"> Anterior</span></button>
+    <span class="ce-count" id="ceCount"></span>
+    <button type="button" class="ce-nb" id="ceNext" aria-label="Siguiente"><span class="ce-lbl" id="ceNextLbl">Siguiente </span>→</button>
+  </div>
+
+</div>
+
+<canvas class="ce-fx" id="ceFx" aria-hidden="true"></canvas>
+
+<script src="script.js"></script>
+<script src="../../scripts/hybridge-logo.js"></script>
+</body>
+</html>
