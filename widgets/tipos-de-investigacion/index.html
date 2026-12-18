@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Tipos de investigación · Hybridge</title>
+  <meta name="description" content="Conoce la investigación exploratoria, descriptiva, explicativa y participativa, mira un ejemplo de cada una y practica uniendo ejemplos con su tipo.">
+  <link rel="canonical" href="https://mariaayala-rgb.github.io/hybridge-widgets/widgets/tipos-de-investigacion/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hybridge">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="Tipos de investigación: ¿cuál necesitas?">
+  <meta property="og:description" content="Exploratoria, descriptiva, explicativa y participativa: qué es cada una, un ejemplo y una práctica.">
+  <meta property="og:url" content="https://mariaayala-rgb.github.io/hybridge-widgets/widgets/tipos-de-investigacion/">
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/components.css">
+  <link rel="stylesheet" href="widget.css">
+</head>
+<body>
+
+<div class="wrap" id="tiApp">
+
+  <nav class="ti-nav" id="tiNav" aria-label="Pantallas"></nav>
+
+  <main class="ti-deck" id="tiDeck">
+
+    <!-- PORTADA -->
+    <section class="ti-slide ti-cover" data-title="Inicio">
+      <div class="ti-cover-text">
+        <hybridge-logo fill="#FFFFFF" width="120px"></hybridge-logo>
+        <h1 class="ti-h1 ti-up">Tipos de investigación: <span class="ti-yellow">¿cuál necesitas?</span></h1>
+        <p class="ti-lead ti-up" style="--d:.15s">Existen varios tipos de investigación, cada uno con su propio propósito y método. Vamos a ver algunos de ellos.</p>
+        <button type="button" class="hb-btn ti-btn ti-up" style="--d:.3s" id="tiStart">Comenzar →</button>
+      </div>
+      <div class="ti-cover-art" aria-hidden="true">
+        <div class="ti-orbit" id="tiOrbit"></div>
+        <div class="ti-sun"><div class="ti-float" id="tiSunIcon"></div></div>
+      </div>
+    </section>
+
+    <!-- Aquí el script agrega una pantalla por cada tipo de investigación -->
+
+    <!-- PRÁCTICA -->
+    <section class="ti-slide ti-practice" data-title="Práctica" id="tiPractice">
+      <p class="ti-kick">Práctica</p>
+      <h2 class="ti-h2">Une cada ejemplo con su <span class="ti-yellow">tipo</span></h2>
+      <div class="ti-match">
+        <div class="ti-exs" id="tiExs" role="group" aria-label="Ejemplos"></div>
+        <div class="ti-tys" id="tiTys" role="group" aria-label="Tipos de investigación"></div>
+      </div>
+      <p class="ti-msg" id="tiMsg" aria-live="polite">Toca un ejemplo y luego su tipo. Para terminar, une los 4 correctamente.</p>
+    </section>
+
+    <!-- CIERRE -->
+    <section class="ti-slide ti-final" data-title="Cierre" id="tiFinal">
+      <p class="ti-kick">Lección completa</p>
+      <h2 class="ti-h2">Ya conoces los <span class="ti-chip">4 tipos</span></h2>
+      <div class="ti-sum" id="tiSum"></div>
+      <div class="ti-final-row">
+        <button type="button" class="hb-btn ti-btn ti-btn--dark" id="tiRepeat">Repetir lección ↺</button>
+        <p class="ti-score" id="tiScore" aria-live="polite"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="ti-controls">
+    <button type="button" class="hb-btn ti-nb" id="tiPrev" aria-label="Anterior">←<span class="ti-lbl"> Anterior</span></button>
+    <span class="ti-count" id="tiCount"></span>
+    <button type="button" class="hb-btn ti-nb" id="tiNext" aria-label="Siguiente"><span class="ti-lbl">Siguiente </span>→</button>
+  </div>
+
+</div>
+
+<canvas class="ti-fx" id="tiFx" aria-hidden="true"></canvas>
+
+<script src="script.js"></script>
+<script src="../../scripts/hybridge-logo.js"></script>
+</body>
+</html>

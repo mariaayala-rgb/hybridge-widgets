@@ -1,0 +1,292 @@
+/* =========================================================================
+   TIPOS DE INVESTIGACIÓN
+   Conserva el estilo del material original: fondo azul marino con puntos,
+   cada tipo con su color, títulos en Space Grotesk.
+   ========================================================================= */
+
+:root {
+  --ti-navy: #0C1821;
+  --ti-yellow: #E2F897;
+  --ti-blue: #B6DCFE;
+  --ti-ok: #0E7A50;
+  --ti-display: "Space Grotesk", var(--font-sans);
+  --ti-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[hidden] { display: none !important; }
+
+/* App de altura fija: el embed del Hub mide 750 px de alto */
+html, body { height: 100%; }
+body {
+  --ti-bg: #0C1821;
+  --tx: #FFFFFF;
+  --sub: #B6DCFE;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: var(--space-3) 0;
+  overflow: hidden;
+  background-color: var(--ti-bg);
+  background-image: radial-gradient(circle, rgba(127, 127, 127, 0.18) 1.5px, transparent 2px);
+  background-size: 28px 28px;
+  color: var(--tx);
+  transition: background-color 0.7s ease;
+}
+body.is-light { --tx: #0C1821; --sub: #304D6D; }
+body > .wrap { width: 100%; flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 0 var(--space-4); }
+.ti-fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 30; }
+
+/* -------------------------------------------------------------------------
+   BOTONES
+   ------------------------------------------------------------------------- */
+
+.ti-btn {
+  min-height: 46px;
+  padding: 10px 26px;
+  border: 0;
+  border-radius: var(--radius-chip);
+  background: var(--ti-yellow);
+  color: var(--ti-navy);
+  font: 700 1.05rem var(--ti-display);
+  transition: transform 0.2s ease;
+}
+.ti-btn:hover { transform: translateY(-2px) scale(1.02); }
+.ti-btn--dark { background: var(--ti-navy); color: #fff; }
+body:not(.is-light) .ti-btn--dark { background: var(--ti-yellow); color: var(--ti-navy); }
+
+/* -------------------------------------------------------------------------
+   NAVEGACIÓN (como la paginación del original) Y CONTROLES
+   ------------------------------------------------------------------------- */
+
+.ti-nav { flex: none; display: flex; justify-content: center; align-items: center; gap: 8px; margin-bottom: 12px; min-height: 22px; }
+.ti-dot { width: 12px; height: 12px; padding: 0; border: 0; border-radius: 6px; background: currentColor; color: var(--tx); opacity: 0.25; cursor: pointer; transition: width 0.3s ease, opacity 0.3s ease; }
+.ti-dot.is-seen { opacity: 0.6; }
+.ti-dot.is-active { width: 36px; opacity: 1; }
+.ti-dot:disabled { cursor: not-allowed; opacity: 0.12; }
+.ti-dot:focus-visible { box-shadow: 0 0 0 3px var(--ti-bg), 0 0 0 5px var(--tx); }
+
+.ti-controls { flex: none; display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-top: 12px; }
+.ti-nb { min-height: 42px; padding: 6px 18px; border: 0; border-radius: var(--radius-chip); background: rgba(127, 127, 127, 0.22); color: var(--tx); font: 700 1rem var(--ti-display); }
+.ti-nb:hover:not(:disabled) { background: var(--tx); color: var(--ti-bg); }
+.ti-nb:disabled { opacity: 0.3; cursor: not-allowed; }
+.ti-count { font: 700 0.95rem var(--ti-display); color: var(--sub); }
+
+/* -------------------------------------------------------------------------
+   PANTALLAS
+   ------------------------------------------------------------------------- */
+
+.ti-deck { position: relative; flex: 1; min-height: 0; overflow-x: clip; }
+.ti-slide {
+  display: none;
+  flex-direction: column;
+  justify-content: safe center;
+  gap: 12px;
+  height: 100%;
+  padding: 4px 4px 8px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.ti-slide > * { flex: none; }
+.ti-slide.is-active { display: flex; }
+.ti-slide.enter-next { animation: tiNext 0.6s var(--ti-ease) both; }
+.ti-slide.enter-prev { animation: tiPrev 0.6s var(--ti-ease) both; }
+@keyframes tiNext { from { opacity: 0; transform: translateX(40px); } }
+@keyframes tiPrev { from { opacity: 0; transform: translateX(-40px); } }
+
+.ti-h1 { font: 700 2.5rem/1.1 var(--ti-display); letter-spacing: -0.02em; text-wrap: balance; }
+.ti-h2 { font: 700 2rem/1.12 var(--ti-display); letter-spacing: -0.02em; text-wrap: balance; }
+.ti-lead { font-size: 1.1rem; line-height: 1.4; color: #D7E6F5; }
+.ti-kick { font: 700 0.85rem var(--ti-display); letter-spacing: 0.14em; text-transform: uppercase; color: var(--sub); }
+.ti-yellow { color: var(--ti-yellow); }
+.ti-chip { padding: 0 0.16em; border-radius: 0.2em; background: var(--ti-navy); color: var(--c, var(--ti-yellow)); box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.ti-up { animation: tiUp 0.6s var(--ti-ease) var(--d, 0s) both; }
+.ti-pop { animation: tiPop 0.7s var(--ti-ease) both; }
+@keyframes tiUp { from { opacity: 0; transform: translateY(18px); } }
+@keyframes tiPop { from { opacity: 0; transform: scale(0.6); } 70% { transform: scale(1.04); } }
+
+/* -------------------------------------------------------------------------
+   PORTADA
+   ------------------------------------------------------------------------- */
+
+.ti-slide.ti-cover.is-active { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: var(--space-5); }
+.ti-cover-text { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; min-width: 0; }
+.ti-cover-art { position: relative; width: 100%; max-width: 300px; aspect-ratio: 1; justify-self: center; contain: paint; }  /* el giro no debe desbordar */
+.ti-orbit { position: absolute; inset: 0; border: 3px dashed rgba(182, 220, 254, 0.25); border-radius: 50%; animation: tiSpin 26s linear infinite; }
+.ti-orbit i {
+  position: absolute; left: 39%; top: 39%;
+  display: grid; place-items: center;
+  width: 22%; aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  transform: rotate(calc(var(--k) * 90deg)) translateY(-170%) rotate(calc(var(--k) * -90deg));
+}
+.ti-orbit i svg { width: 58%; height: 58%; animation: tiSpin 26s linear infinite reverse; }
+.ti-sun { position: absolute; inset: 22%; display: grid; place-items: center; border-radius: 50%; background: var(--ti-yellow); box-shadow: 0 0 60px rgba(226, 248, 151, 0.35); animation: tiPop 0.8s var(--ti-ease) 0.2s both; }
+.ti-float { width: 62%; animation: tiFloat 4s ease-in-out infinite; }
+.ti-float svg { display: block; width: 100%; height: auto; }
+@keyframes tiSpin { to { transform: rotate(360deg); } }
+@keyframes tiFloat { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-8px) rotate(3deg); } }
+
+/* Animaciones de las escenas originales (tal como venían) */
+.tw { animation: tw 2.4s infinite; }
+.fl { animation: fl 3.2s ease-in-out infinite; }
+.sig { animation: sig 2s infinite; }
+.mag { animation: mag 6s ease-in-out infinite; }
+.bar { transform-box: fill-box; transform-origin: 50% 100%; animation: grow 5s ease-in-out infinite; }
+.row { transform-box: fill-box; transform-origin: 0 50%; animation: rw 4.5s ease-in-out infinite; }
+.bob { animation: bob 2.4s ease-in-out infinite; }
+.popb { transform-box: fill-box; transform-origin: 20% 100%; animation: popb 4.8s ease-in-out infinite; }
+.dash { animation: dsh 1.2s linear infinite; }
+.smoke { transform-box: fill-box; transform-origin: center; animation: smk 2.4s ease-out infinite; }
+.pulse { transform-box: fill-box; transform-origin: center; animation: pls 2s ease-out infinite; }
+.donut { animation: dn 5s ease-in-out infinite; }
+@keyframes tw { 0%, 100% { opacity: 0.15; } 50% { opacity: 1; } }
+@keyframes fl { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+@keyframes sig { 0% { opacity: 0; } 30% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes mag { 0%, 100% { transform: translate(-190px, 16px) rotate(-6deg); } 50% { transform: translate(120px, -6px) rotate(6deg); } }
+@keyframes grow { 0% { transform: scaleY(0); } 25%, 80% { transform: scaleY(1); } 100% { transform: scaleY(0); } }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+@keyframes popb { 0%, 6% { transform: scale(0); } 12%, 34% { transform: scale(1); } 42%, 100% { transform: scale(0); } }
+@keyframes dsh { to { stroke-dashoffset: -52; } }
+@keyframes smk { 0% { transform: translateY(0) scale(0.5); opacity: 0.9; } 100% { transform: translateY(-80px) scale(1.5); opacity: 0; } }
+@keyframes pls { 0% { transform: scale(1); opacity: 0.8; } 100% { transform: scale(1.7); opacity: 0; } }
+@keyframes dn { 0% { stroke-dashoffset: 390; } 60%, 100% { stroke-dashoffset: 110; } }
+@keyframes rw { 0% { transform: scaleX(0); } 40%, 85% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+
+/* -------------------------------------------------------------------------
+   UNA PANTALLA POR TIPO
+   ------------------------------------------------------------------------- */
+
+.ti-slide.ti-type.is-active { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); align-items: center; gap: var(--space-5); }
+.ti-scene-wrap { position: relative; width: 100%; max-width: 280px; aspect-ratio: 1; justify-self: center; contain: paint; }
+.ti-ring { position: absolute; inset: 0; border: 3px dashed rgba(12, 24, 33, 0.35); border-radius: 50%; animation: tiSpin 30s linear infinite; }
+.ti-scene { position: absolute; inset: 6%; overflow: hidden; border-radius: 50%; background: var(--ti-navy); box-shadow: 0 16px 40px rgba(12, 24, 33, 0.3), inset 0 0 0 4px rgba(12, 24, 33, 0.25); }
+.ti-scene svg { display: block; width: 100%; height: 100%; }
+.ti-type-text { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; min-width: 0; }
+.ti-type .ti-kick { color: #304D6D; }
+.ti-def { font: 700 1.4rem/1.25 var(--ti-display); }
+.ti-kw { box-shadow: inset 0 -0.42em 0 rgba(255, 255, 255, 0.7); padding: 0 0.06em; }
+.ti-exw { width: 100%; min-height: 140px; margin-top: 6px; }
+.ti-ex { padding: 16px 20px; border-radius: 20px; background: var(--ti-navy); color: #fff; animation: tiPop 0.5s var(--ti-ease) both; }
+.ti-ex:focus { outline: none; }
+.ti-ex b { display: block; margin-bottom: 6px; color: var(--c); font: 700 0.85rem var(--ti-display); letter-spacing: 0.14em; text-transform: uppercase; }
+.ti-ex p { font-size: 1.05rem; line-height: 1.4; }
+
+/* -------------------------------------------------------------------------
+   PRÁCTICA
+   ------------------------------------------------------------------------- */
+
+.ti-match { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: 12px 16px; align-items: start; margin-top: 4px; }
+.ti-exs, .ti-tys { display: grid; gap: 10px; }
+.ti-mx {
+  min-height: 76px;
+  padding: 10px 14px;
+  border: 3px solid rgba(182, 220, 254, 0.35);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+  font: 500 0.95rem/1.3 var(--font-sans);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.25s, background 0.25s, transform 0.25s;
+}
+.ti-mx:hover:not(.is-ok) { border-color: var(--ti-yellow); }
+.ti-mx.is-sel { border-color: var(--ti-yellow); background: rgba(226, 248, 151, 0.18); box-shadow: 0 0 0 3px rgba(226, 248, 151, 0.35); }
+.ti-mx.is-ok { border-color: transparent; color: var(--ti-navy); cursor: default; }
+.ti-ty {
+  display: flex; align-items: center; gap: 10px;
+  min-height: 76px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--c);
+  color: var(--ti-navy);
+  font: 700 1.15rem var(--ti-display);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.25s, opacity 0.25s;
+}
+.ti-ty svg { flex: none; width: 32px; height: 32px; }
+.ti-ty:hover:not(:disabled) { transform: translateY(-2px); }
+.ti-ty.is-done { opacity: 0.4; cursor: default; }
+.ti-ck { margin-left: auto; font-size: 1.4rem; opacity: 0; }
+.ti-ty.is-done .ti-ck { opacity: 1; }
+.ti-mx.is-bad, .ti-ty.is-bad { animation: tiShake 0.4s; }
+@keyframes tiShake { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+.ti-msg { min-height: 2.8em; font-size: 0.98rem; line-height: 1.4; color: var(--ti-blue); }
+.ti-msg b { font-weight: 800; }
+.ti-msg.is-ok b { color: #A4F9C8; }
+.ti-msg.is-bad b { color: #FFB1D2; }
+
+/* -------------------------------------------------------------------------
+   CIERRE
+   ------------------------------------------------------------------------- */
+
+.ti-sum { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.ti-sum-card { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 4px 12px; padding: 14px 16px; border-radius: 20px; background: var(--ti-navy); color: #fff; }
+.ti-sum-ic { grid-row: span 2; display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; }
+.ti-sum-ic svg { width: 34px; height: 34px; }
+.ti-sum-card h3 { font: 700 1.15rem/1.1 var(--ti-display); }
+.ti-sum-card p { font-size: 0.92rem; line-height: 1.35; }
+.ti-final-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 4px; }
+.ti-score { font: 700 1.1rem var(--ti-display); }
+
+/* -------------------------------------------------------------------------
+   RESPONSIVO
+   ------------------------------------------------------------------------- */
+
+@media (max-width: 700px) {
+  .ti-h1 { font-size: 2.2rem; }
+  .ti-def { font-size: 1.25rem; }
+  .ti-scene-wrap { max-width: 240px; }
+}
+
+@media (max-width: 599px) {
+  .ti-slide.ti-cover.is-active,
+  .ti-slide.ti-type.is-active { display: flex; }
+  .ti-slide.ti-cover.is-active { flex-direction: column-reverse; justify-content: safe center; }
+  .ti-cover-art { max-width: 170px; }
+  .ti-scene-wrap { max-width: 170px; margin-top: 6px; }
+  .ti-match, .ti-sum { grid-template-columns: minmax(0, 1fr); }
+  .ti-tys { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ti-ty, .ti-mx { min-height: 0; }
+  .ti-exw { min-height: 0; }
+}
+
+@media (max-width: 480px) {
+  body { padding: var(--space-2) 0; }
+  body > .wrap { padding: 0 var(--space-2); }
+  .ti-nav { gap: 6px; margin-bottom: 8px; }
+  .ti-lbl { display: none; }
+  .ti-slide { gap: 9px; }
+  .ti-h1 { font-size: 1.6rem; overflow-wrap: anywhere; }
+  .ti-h2 { font-size: 1.4rem; overflow-wrap: anywhere; }
+  .ti-lead { font-size: 0.95rem; }
+  .ti-kick { font-size: 0.72rem; }
+  .ti-def { font-size: 1.05rem; }
+  .ti-btn { min-height: 42px; padding: 8px 18px; font-size: 0.95rem; }
+  .ti-ex { padding: 12px 14px; }
+  .ti-ex p, .ti-msg { font-size: 0.88rem; }
+  .ti-mx { padding: 8px 10px; font-size: 0.85rem; border-radius: 14px; }
+  .ti-tys { grid-template-columns: minmax(0, 1fr); gap: 7px; }
+  .ti-ty { gap: 8px; padding: 7px 12px; font-size: 0.95rem; border-radius: 14px; }
+  .ti-ty svg { width: 24px; height: 24px; }
+  .ti-ck { font-size: 1.1rem; }
+  .ti-sum-card { padding: 10px 12px; }
+  .ti-sum-ic { width: 42px; height: 42px; }
+  .ti-sum-ic svg { width: 28px; height: 28px; }
+  .ti-sum-card h3 { font-size: 1rem; }
+  .ti-sum-card p { font-size: 0.85rem; }
+  .ti-score { font-size: 0.95rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition: none !important;
+  }
+}
