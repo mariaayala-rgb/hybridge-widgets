@@ -1,0 +1,133 @@
+/* =========================================================================
+   MEMORAMA DE QUÍMICA
+   Conserva el estilo del material original: fondo claro degradado,
+   fichas con reverso azul marino y títulos en Fredoka.
+   ========================================================================= */
+
+:root {
+  --mq-navy: #0C1821;
+  --mq-ink: #1B2A41;
+  --mq-lime: #E2F897;
+  --mq-ok: #0E7A50;
+  --mq-ok-line: #1FA971;
+  --mq-bad: #B3262B;
+  --mq-display: "Fredoka", var(--font-sans);
+  --mq-body: "Nunito", var(--font-sans);
+  --focus-ring: 0 0 0 3px #fff, 0 0 0 6px var(--mq-ink);
+}
+
+[hidden] { display: none !important; }
+
+/* App de altura fija: el embed del Hub mide 750 px de alto */
+html, body { height: 100%; }
+body {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: var(--space-3) 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, #CFE6FB 0%, #E5DBFF 100%);
+  color: var(--mq-ink);
+  font-family: var(--mq-body);
+  font-weight: 700;
+}
+body > .wrap { width: 100%; flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 0 var(--space-4); }
+.mq-deck { flex: 1; min-height: 0; display: flex; }
+.mq-slide { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; overflow: hidden; text-align: center; }
+.mq-fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 30; }
+
+/* -------------------------------------------------------------------------
+   ENCABEZADO
+   ------------------------------------------------------------------------- */
+
+.mq-head { flex: none; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.mq-title { font: 700 2.1rem/1.1 var(--mq-display); color: var(--mq-navy); text-wrap: balance; overflow-wrap: anywhere; }
+.mq-hud { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px 12px; }
+.mq-pill { display: inline-flex; align-items: center; gap: 8px; padding: 5px 18px; border-radius: var(--radius-chip); background: var(--mq-navy); color: var(--mq-lime); box-shadow: 0 4px 0 var(--mq-ink); font: 600 1.1rem var(--mq-display); }
+.mq-pill b { font-weight: 700; color: #fff; font-size: 1.15em; }
+.mq-dots { display: flex; gap: 5px; }
+.mq-dots i { width: 12px; height: 12px; border: 2px solid var(--mq-navy); border-radius: 50%; background: var(--mq-lime); transition: background 0.25s, opacity 0.25s; }
+.mq-dots i.off { background: transparent; opacity: 0.35; }
+.mq-msg { min-height: 2.7em; max-width: 640px; padding: 0 6px; font-size: 0.98rem; line-height: 1.35; color: #34445C; }
+.mq-msg b { font-weight: 800; }
+.mq-msg.is-ok { color: var(--mq-ok); }
+.mq-msg.is-bad { color: var(--mq-bad); }
+
+/* -------------------------------------------------------------------------
+   TABLERO: el script elige columnas y tamaño para que todo quepa
+   ------------------------------------------------------------------------- */
+
+.mq-board { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.mq-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; justify-content: center; }
+
+.mq-card { position: relative; aspect-ratio: 220 / 290; padding: 0; border: 0; background: none; font: inherit; cursor: pointer; perspective: 900px; container-type: inline-size; animation: mqIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: calc(var(--o) * 0.05s); }
+.mq-card:focus-visible { border-radius: 16px; }
+.mq-inner { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(0.3, 0.7, 0.2, 1); }
+.mq-card.flip .mq-inner, .mq-card.done .mq-inner { transform: rotateY(180deg); }
+.mq-card:not(.flip):not(.done):hover .mq-inner { transform: translateY(-3px); }
+.mq-face { position: absolute; inset: 0; overflow: hidden; border: 4px solid var(--mq-navy); border-radius: 10cqw; box-shadow: 0 6px 0 var(--mq-navy); backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.mq-back { display: flex; align-items: center; justify-content: center; background: linear-gradient(160deg, #16293A, #0C1821); }
+.mq-back img { display: block; width: 72%; height: auto; }
+.mq-front { background: #fff; transform: rotateY(180deg); }
+.mq-front svg { display: block; width: 100%; height: 100%; }
+.mq-word { display: flex; align-items: center; justify-content: center; padding: 6cqw; background: #FFF4DC; }
+.mq-word span { font: 700 15cqw/1.05 var(--mq-display); color: var(--mq-navy); overflow-wrap: anywhere; }
+.mq-card.done .mq-front { border-color: var(--mq-ok-line); box-shadow: 0 6px 0 var(--mq-ok-line); }
+.mq-card.done { cursor: default; }
+.mq-card.done::after { content: "✓"; position: absolute; top: -8px; right: -6px; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--mq-ok-line); color: #fff; font: 700 0.9rem var(--mq-display); }
+.mq-card.shake .mq-inner { animation: mqShake 0.4s; }
+@keyframes mqShake { 25% { transform: rotateY(180deg) translateX(-6px); } 75% { transform: rotateY(180deg) translateX(6px); } }
+@keyframes mqIn { from { opacity: 0; transform: translateY(14px) scale(0.95); } }
+
+/* -------------------------------------------------------------------------
+   VENTANAS FINALES
+   ------------------------------------------------------------------------- */
+
+.mq-ov { position: fixed; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center; padding: 16px; background: rgba(12, 24, 33, 0.72); }
+.mq-box { width: min(420px, 100%); max-height: 100%; overflow: auto; padding: 18px 22px 24px; border: 4px solid var(--mq-navy); border-radius: 28px; background: #fff; box-shadow: 0 8px 0 var(--mq-navy); text-align: center; animation: mqPop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+.mq-box h2 { margin: 4px 0 6px; font: 700 1.9rem/1.1 var(--mq-display); }
+.mq-box p { margin: 0 0 14px; font-size: 1.05rem; }
+.mq-btn { min-height: 48px; padding: 10px 28px; border: 3px solid var(--mq-navy); background: var(--mq-lime); color: var(--mq-navy); box-shadow: 0 5px 0 var(--mq-navy); font: 700 1.1rem var(--mq-display); }
+.mq-btn:active { transform: translateY(3px); box-shadow: 0 2px 0 var(--mq-navy); }
+.mq-teen { display: block; width: min(220px, 60vw); max-height: 42vh; height: auto; margin: 0 auto; }
+.mq-teen .jump { animation: mqJump 0.9s ease-in-out infinite; transform-origin: 150px 380px; }
+.mq-teen .shadow { animation: mqShadow 0.9s ease-in-out infinite; transform-origin: 150px 385px; }
+@keyframes mqJump { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-46px); } }
+@keyframes mqShadow { 0%, 100% { transform: scale(1); opacity: 0.28; } 50% { transform: scale(0.7); opacity: 0.14; } }
+@keyframes mqPop { from { opacity: 0; transform: scale(0.85); } }
+
+/* -------------------------------------------------------------------------
+   RESPONSIVO
+   ------------------------------------------------------------------------- */
+
+@media (max-width: 599px) {
+  .mq-title { font-size: 1.6rem; }
+  .mq-grid { gap: 10px; }
+}
+
+@media (max-width: 480px) {
+  body { padding: var(--space-2) 0; }
+  body > .wrap { padding: 0 var(--space-2); }
+  .mq-slide { gap: 6px; }
+  .mq-head { gap: 5px; }
+  .mq-title { font-size: 1.25rem; }
+  .mq-pill { padding: 3px 14px; font-size: 0.95rem; box-shadow: 0 3px 0 var(--mq-ink); }
+  .mq-dots { gap: 3px; }
+  .mq-dots i { width: 10px; height: 10px; }
+  .mq-msg { min-height: 3.9em; font-size: 0.84rem; line-height: 1.3; }
+  .mq-grid { gap: 8px; }
+  .mq-face { border-width: 3px; box-shadow: 0 4px 0 var(--mq-navy); }
+  .mq-card.done .mq-front { box-shadow: 0 4px 0 var(--mq-ok-line); }
+  .mq-box { padding: 14px 14px 18px; }
+  .mq-box h2 { font-size: 1.5rem; }
+  .mq-box p { font-size: 0.95rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition: none !important;
+  }
+}

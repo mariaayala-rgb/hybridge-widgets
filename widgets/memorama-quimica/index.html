@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Memorama de química · Hybridge</title>
+  <meta name="description" content="Memorama: relaciona enlace iónico, enlace covalente, iones y moléculas con su dibujo. Tienes 10 intentos.">
+  <link rel="canonical" href="https://mariaayala-rgb.github.io/hybridge-widgets/widgets/memorama-quimica/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hybridge">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="Resuelve el siguiente memorama">
+  <meta property="og:description" content="Relaciona enlace iónico, enlace covalente, iones y moléculas con su dibujo.">
+  <meta property="og:url" content="https://mariaayala-rgb.github.io/hybridge-widgets/widgets/memorama-quimica/">
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/components.css">
+  <link rel="stylesheet" href="widget.css">
+</head>
+<body>
+
+<div class="wrap" id="mqApp">
+  <main class="mq-deck">
+    <section class="mq-slide is-active" data-title="Memorama">
+      <header class="mq-head">
+        <h1 class="mq-title">Resuelve el siguiente memorama</h1>
+        <div class="mq-hud">
+          <span class="mq-pill">Intentos: <b id="mqLeft">10</b></span>
+          <span class="mq-dots" id="mqDots" aria-hidden="true"></span>
+        </div>
+        <p class="mq-msg" id="mqMsg" aria-live="polite">Voltea dos fichas y encuentra cada concepto con su dibujo.</p>
+      </header>
+      <div class="mq-board" id="mqBoard">
+        <div class="mq-grid" id="mqGrid"></div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<!-- Ventanas de final del juego -->
+<div class="mq-ov" id="mqOv" hidden>
+  <div class="mq-box" id="mqWin" role="dialog" aria-modal="true" aria-labelledby="mqWinT" hidden>
+    <svg class="mq-teen" viewBox="0 0 300 400" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Joven con sudadera de Hybridge saltando de gusto">
+<ellipse class="shadow" cx="150" cy="385" rx="70" ry="10" fill="#0C1821"/>
+<g class="jump">
+ <path d="M104 158 Q150 70 196 158 Z" fill="#1B2A41"/>
+ <path d="M128 262 L98 338" stroke="#3D5A99" stroke-width="34" stroke-linecap="round"/>
+ <path d="M172 262 L202 338" stroke="#3D5A99" stroke-width="34" stroke-linecap="round"/>
+ <path d="M80 352 Q96 332 118 346 L120 360 L78 362 Z" fill="#fff" stroke="#0C1821" stroke-width="4" stroke-linejoin="round"/>
+ <path d="M180 346 Q204 332 220 352 L222 362 L180 360 Z" fill="#fff" stroke="#0C1821" stroke-width="4" stroke-linejoin="round"/>
+ <rect x="78" y="358" width="44" height="8" rx="4" fill="#E2F897" stroke="#0C1821" stroke-width="3"/>
+ <rect x="178" y="358" width="44" height="8" rx="4" fill="#E2F897" stroke="#0C1821" stroke-width="3"/>
+ <path d="M112 172 L70 84" stroke="#0C1821" stroke-width="32" stroke-linecap="round"/>
+ <path d="M188 172 L230 84" stroke="#0C1821" stroke-width="32" stroke-linecap="round"/>
+ <circle cx="66" cy="72" r="16" fill="#F2C9A0" stroke="#0C1821" stroke-width="4"/>
+ <circle cx="234" cy="72" r="16" fill="#F2C9A0" stroke="#0C1821" stroke-width="4"/>
+ <rect x="104" y="150" width="92" height="118" rx="30" fill="#0C1821"/>
+ <rect x="120" y="236" width="60" height="26" rx="10" fill="#1B2A41"/>
+ <image href="escudo.png" x="132" y="182" width="36" height="40"/>
+ <path d="M138 148 L136 184" stroke="#E2F897" stroke-width="4" stroke-linecap="round"/>
+ <path d="M162 148 L164 184" stroke="#E2F897" stroke-width="4" stroke-linecap="round"/>
+ <circle cx="150" cy="106" r="42" fill="#F2C9A0" stroke="#0C1821" stroke-width="4"/>
+ <path d="M108 100 Q104 62 150 60 Q196 62 192 100 Q176 80 150 82 Q124 80 108 100 Z" fill="#3A2A22" stroke="#0C1821" stroke-width="4" stroke-linejoin="round"/>
+ <circle cx="135" cy="104" r="5" fill="#0C1821"/><circle cx="165" cy="104" r="5" fill="#0C1821"/>
+ <circle cx="124" cy="118" r="7" fill="#FFB1D2" opacity=".8"/><circle cx="176" cy="118" r="7" fill="#FFB1D2" opacity=".8"/>
+ <path d="M134 118 Q150 142 166 118 Z" fill="#fff" stroke="#0C1821" stroke-width="4" stroke-linejoin="round"/>
+    </g></svg>
+    <h2 id="mqWinT">¡Lo lograste!</h2>
+    <p id="mqWinP"></p>
+    <button type="button" class="hb-btn mq-btn" id="mqAgain1">Jugar de nuevo</button>
+  </div>
+  <div class="mq-box" id="mqLose" role="dialog" aria-modal="true" aria-labelledby="mqLoseT" hidden>
+    <h2 id="mqLoseT">Se acabaron los intentos</h2>
+    <p>Vuelve a empezar y encuentra todas las parejas.</p>
+    <button type="button" class="hb-btn mq-btn" id="mqAgain2">Volver a empezar</button>
+  </div>
+</div>
+
+<canvas class="mq-fx" id="mqFx" aria-hidden="true"></canvas>
+
+<script src="script.js"></script>
+</body>
+</html>
