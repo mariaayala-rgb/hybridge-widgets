@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Tipos de enlaces químicos · Hybridge</title>
+  <meta name="description" content="Descubre cómo se unen los átomos: enlace iónico, covalente polar y covalente no polar, con la sal de mesa, el agua y el oxígeno como ejemplos.">
+  <link rel="canonical" href="https://mariaayala-rgb.github.io/hybridge-widgets/widgets/enlaces-quimicos/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hybridge">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="Tipos de enlaces químicos">
+  <meta property="og:description" content="Descubre cómo se unen los átomos: enlace iónico, covalente polar y covalente no polar.">
+  <meta property="og:url" content="https://mariaayala-rgb.github.io/hybridge-widgets/widgets/enlaces-quimicos/">
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/components.css">
+  <link rel="stylesheet" href="widget.css">
+</head>
+<body>
+
+<div class="wrap" id="eqApp">
+
+  <nav class="eq-nav" id="eqNav" aria-label="Pantallas"></nav>
+
+  <main class="eq-deck">
+
+    <!-- 1. PORTADA -->
+    <section class="eq-slide eq-cover bg-sky" data-title="Inicio">
+      <div class="eq-cover-text">
+        <hybridge-logo fill="#1B2A41" width="120px"></hybridge-logo>
+        <p class="eq-pill a-rise" style="--bg:var(--eq-lime)">¡Hoy los átomos se hacen amigos!</p>
+        <h1 class="eq-title eq-title--xl a-rise" style="--d:.15s">Tipos de enlaces químicos</h1>
+        <div class="eq-row">
+          <span class="eq-pill a-pop" style="--bg:var(--eq-lav);--d:.6s">Iónico</span>
+          <span class="eq-pill a-pop" style="--bg:var(--eq-mint);--d:.8s">Covalente</span>
+        </div>
+        <button type="button" class="hb-btn eq-btn eq-btn--main" id="eqStart">Empezar →</button>
+      </div>
+      <div class="eq-cover-art">
+        <div class="eq-scene" style="--ar:100/78" aria-hidden="true">
+          <span class="eq-atom eq-na a-slideL" data-atom="Na" style="--x:3;--y:30;--w:38;--d:.2s"></span>
+          <span class="eq-atom eq-cl a-slideR" data-atom="Cl" style="--x:59;--y:34;--w:38;--d:.2s"></span>
+          <span class="eq-sbub a-pop" style="--x:4;--y:6;--d:1.6s">¡Toma!</span>
+          <span class="eq-sbub a-pop" style="--x:58;--y:11;--d:2.3s">¡Gracias!</span>
+          <span class="eq-hop a-hop" style="--x:54;--y:47;--dx:-19;--d:.9s"><span class="eq-hopy"><span class="eq-el">e−</span></span></span>
+        </div>
+        <button type="button" class="eq-replay" data-replay>↻ Repetir</button>
+      </div>
+    </section>
+
+    <!-- 2. ENLACE IÓNICO EN 4 PASOS -->
+    <section class="eq-slide bg-lav" data-title="Enlace iónico">
+      <h2 class="eq-title a-rise">Enlace <span class="eq-hl">iónico</span></h2>
+      <p class="eq-lead a-rise" style="--d:.1s">Una historia de átomos en 4 pasos</p>
+      <ol class="eq-steps" id="eqSteps">
+        <li class="eq-step" data-n="1">
+          <div class="eq-step-in">
+            <div class="eq-scene" style="--ar:100/52" aria-hidden="true">
+              <span class="eq-atom eq-na" data-atom="Na" style="--x:5;--y:12;--w:36"></span>
+              <span class="eq-atom eq-cl" data-atom="Cl" style="--x:59;--y:12;--w:36"></span>
+              <span class="eq-el a-pop" style="--x:33;--y:4;--d:.4s">e−</span>
+            </div>
+            <p class="eq-word" style="color:#6C4BD1">SOBRA</p>
+            <p>Al sodio le sobra un electrón.</p>
+          </div>
+        </li>
+        <li class="eq-step" data-n="2">
+          <div class="eq-step-in">
+            <div class="eq-scene" style="--ar:100/52" aria-hidden="true">
+              <span class="eq-atom eq-na" data-atom="Na" style="--x:5;--y:12;--w:36"></span>
+              <span class="eq-atom eq-cl" data-atom="Cl" style="--x:59;--y:12;--w:36"></span>
+              <span class="eq-ghost a-blink" style="--x:51;--y:16">?</span>
+            </div>
+            <p class="eq-word" style="color:#C03D6E">FALTA</p>
+            <p>Al cloro le hace falta un electrón.</p>
+          </div>
+        </li>
+        <li class="eq-step" data-n="3">
+          <div class="eq-step-in">
+            <div class="eq-scene" style="--ar:100/52" aria-hidden="true">
+              <span class="eq-atom eq-na" data-atom="Na" style="--x:5;--y:12;--w:36"></span>
+              <span class="eq-atom eq-cl" data-atom="Cl" style="--x:59;--y:12;--w:36"></span>
+              <span class="eq-arrow" style="--x:40;--y:38">→</span>
+              <span class="eq-hop a-hop" style="--x:52;--y:16;--dx:-19;--hy:-10;--d:.5s"><span class="eq-hopy"><span class="eq-el">e−</span></span></span>
+            </div>
+            <p class="eq-word" style="color:#1F7FBF">ACUERDO</p>
+            <p>¡Se ponen de acuerdo! El sodio le da su electrón al cloro.</p>
+          </div>
+        </li>
+        <li class="eq-step" data-n="4">
+          <div class="eq-step-in">
+            <div class="eq-scene" style="--ar:100/52" aria-hidden="true">
+              <span class="eq-atom eq-na" data-atom="Na" style="--x:15;--y:12;--w:36"></span>
+              <span class="eq-atom eq-cl" data-atom="Cl" style="--x:49;--y:12;--w:36"></span>
+              <span class="eq-arrow a-nudgeR" style="--x:22;--y:0;--d:.3s">→</span>
+              <span class="eq-arrow a-nudgeL" style="--x:62;--y:0;--d:.3s">←</span>
+            </div>
+            <p class="eq-word" style="color:#1F8F66">UNIDOS</p>
+            <p>Así quedan unidos: ¡enlace iónico!</p>
+          </div>
+        </li>
+      </ol>
+      <div class="eq-actions">
+        <button type="button" class="hb-btn eq-btn eq-btn--main" id="eqStepBtn">Siguiente paso →</button>
+      </div>
+    </section>
+
+    <!-- 3. SAL DE MESA -->
+    <section class="eq-slide bg-cream" data-title="Sal de mesa">
+      <h2 class="eq-title a-rise">Ejemplo de enlace iónico: <span class="eq-hl">sal de mesa</span></h2>
+      <div class="eq-bubbles">
+        <p class="eq-bub a-pop" style="--d:.5s">¡Te regalo un electrón!</p>
+        <p class="eq-bub eq-bub--r a-pop" style="--d:.9s">¡Justo lo que me faltaba!</p>
+      </div>
+      <div class="eq-scene eq-scene--salt" style="--ar:100/40" aria-hidden="true">
+        <span class="eq-atom eq-na a-slideL" data-atom="Na" style="--x:8;--y:4;--w:31"></span>
+        <span class="eq-atom eq-cl a-slideR" data-atom="Cl" style="--x:61;--y:4;--w:31"></span>
+        <span class="eq-hop d-hop" style="--x:57;--y:15;--dx:-24;--hy:-12"><span class="eq-hopy"><span class="eq-el">e−</span></span></span>
+        <span class="eq-chg eq-chg--pos d-pop" style="--x:33;--y:0;--d:2.3s">+</span>
+        <span class="eq-chg eq-chg--neg d-pop" style="--x:86;--y:0;--d:2.3s">−</span>
+      </div>
+      <div class="eq-actions">
+        <button type="button" class="hb-btn eq-btn eq-btn--main" data-act="Transferir el electrón">Transferir el electrón ⚡</button>
+        <span class="eq-pill d-rise" style="--bg:var(--eq-lime);--d:1.6s">Se transfiere 1 electrón</span>
+      </div>
+      <div class="eq-ions">
+        <div class="eq-card eq-ion-card d-rise" style="--d:2.6s">
+          <span class="eq-ion" style="background:var(--eq-lav)">Na<sup>+</sup></span>
+          <p>Sodio (Na) cede un electrón y se convierte en un ion positivo.</p>
+        </div>
+        <div class="eq-card eq-ion-card d-rise" style="--d:3s">
+          <span class="eq-ion" style="background:var(--eq-mint)">Cl<sup>−</sup></span>
+          <p>Cloro (Cl) gana un electrón y se convierte en un ion negativo.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. ENLACE COVALENTE -->
+    <section class="eq-slide eq-split bg-mint" data-title="Enlace covalente">
+      <div class="eq-split-text">
+        <h2 class="eq-title a-rise">Enlace <span class="eq-hl">covalente</span></h2>
+        <p class="eq-big a-pop" style="--d:.2s">¡COMPARTIR!</p>
+        <p class="eq-lead eq-lead--ink a-rise" style="--d:.4s">Dos átomos comparten uno o más pares de electrones.</p>
+      </div>
+      <div class="eq-split-art">
+        <p class="eq-bub eq-bub--c d-pop" style="--d:1.2s">¡Lo compartimos!</p>
+        <div class="eq-scene" style="--ar:100/58" aria-hidden="true">
+          <span class="eq-atom eq-h eq-j" data-atom="H" style="--x:17;--y:8;--w:38;--jx:-12;--look:-10"></span>
+          <span class="eq-atom eq-o eq-j" data-atom="O" style="--x:45;--y:8;--w:38;--jx:12;--look:10"></span>
+          <span class="eq-el d-pop" style="--x:45.5;--y:16.5;--w:9;--d:.8s">e−</span>
+          <span class="eq-el d-pop" style="--x:45.5;--y:27.5;--w:9;--d:1s">e−</span>
+        </div>
+        <div class="eq-actions">
+          <button type="button" class="hb-btn eq-btn eq-btn--main" data-act="Acercar los átomos">Acercar los átomos</button>
+        </div>
+        <span class="eq-pill d-rise" style="--bg:var(--eq-lime);--d:1.6s">1 par compartido = 2 electrones</span>
+      </div>
+    </section>
+
+    <!-- 5. DOS TIPOS DE ENLACE COVALENTE -->
+    <section class="eq-slide bg-mint" data-title="Polar y no polar">
+      <h2 class="eq-title a-rise">Dos tipos de enlace <span class="eq-hl">covalente</span></h2>
+      <div class="eq-card eq-head-card a-pop" style="--d:.15s">
+        <p class="eq-head-t">Enlace covalente</p>
+        <p>Los átomos comparten electrones de 2 maneras:</p>
+      </div>
+      <div class="eq-two">
+        <div class="eq-card eq-type a-rise" style="--d:.4s">
+          <p class="eq-word eq-word--lg" style="color:#C03D6E">POLAR</p>
+          <p>Comparten electrones de manera desigual.</p>
+          <div class="eq-scene" style="--ar:100/34" aria-hidden="true">
+            <span class="eq-atom eq-o" data-atom="O" style="--x:20;--y:3;--w:28"></span>
+            <span class="eq-atom eq-h" data-atom="H" data-mouth="o" style="--x:68;--y:7;--w:20"></span>
+            <span class="eq-el a-pull" style="--x:51;--y:12;--w:8;--d:.9s">e−</span>
+            <span class="eq-el a-pull" style="--x:59;--y:12;--w:8;--d:.9s">e−</span>
+          </div>
+        </div>
+        <div class="eq-card eq-type a-rise" style="--d:.55s">
+          <p class="eq-word eq-word--lg" style="color:#1F7FBF">NO POLAR</p>
+          <p>Comparten electrones de manera igual.</p>
+          <div class="eq-scene" style="--ar:100/34" aria-hidden="true">
+            <span class="eq-atom eq-o" data-atom="O" style="--x:14;--y:3;--w:26"></span>
+            <span class="eq-atom eq-o" data-atom="O" style="--x:60;--y:3;--w:26"></span>
+            <span class="eq-el a-wiggle" style="--x:42;--y:12;--w:8;--d:.9s">e−</span>
+            <span class="eq-el a-wiggle" style="--x:50;--y:12;--w:8;--d:.9s">e−</span>
+          </div>
+        </div>
+      </div>
+      <p class="eq-note a-rise" style="--d:1.2s">👀 Fíjate en los electrones: en el polar, el oxígeno los jala hacia él; en el no polar, quedan justo a la mitad.</p>
+      <button type="button" class="eq-replay eq-replay--c" data-replay>↻ Repetir</button>
+    </section>
+
+    <!-- 6. EL AGUA -->
+    <section class="eq-slide bg-sky" data-title="El agua">
+      <div class="eq-title-row">
+        <h2 class="eq-title a-rise">El agua: H<sub>2</sub>O</h2>
+        <span class="eq-pill a-pop" style="--bg:var(--eq-pink);--d:.3s">Covalente POLAR</span>
+      </div>
+      <p class="eq-lead eq-lead--ink a-rise" style="--d:.2s">El oxígeno comparte electrones con dos átomos de hidrógeno.</p>
+      <p class="eq-bub eq-bub--c d-pop" style="--d:1.4s">¡Somos una familia!</p>
+      <div class="eq-scene eq-scene--mol" style="--ar:100/66" aria-hidden="true">
+        <span class="eq-atom eq-o a-pop" data-atom="O" style="--x:29;--y:2;--w:42"></span>
+        <span class="eq-atom eq-h eq-j" data-atom="H" style="--x:17;--y:34;--w:26;--jx:-14"></span>
+        <span class="eq-atom eq-h eq-j" data-atom="H" style="--x:57;--y:34;--w:26;--jx:14"></span>
+        <span class="eq-el d-pop" style="--x:30;--y:34;--w:7;--d:.8s">e−</span>
+        <span class="eq-el d-pop" style="--x:35;--y:38.5;--w:7;--d:.9s">e−</span>
+        <span class="eq-el d-pop" style="--x:58;--y:38.5;--w:7;--d:1.1s">e−</span>
+        <span class="eq-el d-pop" style="--x:63;--y:34;--w:7;--d:1.2s">e−</span>
+      </div>
+      <div class="eq-actions">
+        <button type="button" class="hb-btn eq-btn eq-btn--main" data-act="Unir los átomos">Unir los átomos</button>
+      </div>
+    </section>
+
+    <!-- 7. EL OXÍGENO -->
+    <section class="eq-slide bg-lav" data-title="El oxígeno">
+      <div class="eq-title-row">
+        <h2 class="eq-title a-rise">El oxígeno: O<sub>2</sub></h2>
+        <span class="eq-pill a-pop" style="--bg:var(--eq-mint);--d:.3s">Covalente NO POLAR</span>
+      </div>
+      <p class="eq-lead eq-lead--ink a-rise" style="--d:.2s">Dos átomos de oxígeno comparten dos pares de electrones.</p>
+      <p class="eq-bub eq-bub--c d-pop" style="--d:1.4s">¡Dos pares!</p>
+      <div class="eq-scene eq-scene--mol" style="--ar:100/56" aria-hidden="true">
+        <span class="eq-atom eq-o eq-j" data-atom="O" style="--x:8;--y:4;--w:46;--jx:-10;--look:-12"></span>
+        <span class="eq-atom eq-o eq-j" data-atom="O" style="--x:46;--y:4;--w:46;--jx:10;--look:12"></span>
+        <span class="eq-pair d-pop" style="--x:41;--y:14;--d:.8s"><span class="eq-el">e−</span><span class="eq-el">e−</span></span>
+        <span class="eq-pair d-pop" style="--x:41;--y:28;--d:1.1s"><span class="eq-el">e−</span><span class="eq-el">e−</span></span>
+      </div>
+      <div class="eq-actions">
+        <button type="button" class="hb-btn eq-btn eq-btn--main" data-act="Unir los átomos">Unir los átomos</button>
+      </div>
+    </section>
+
+    <!-- 8. COMPARACIÓN -->
+    <section class="eq-slide bg-mint" data-title="Comparar">
+      <h2 class="eq-title a-rise">¡Tres formas de unirse!</h2>
+      <div class="eq-three">
+        <div class="eq-card eq-kind a-rise" style="--d:.15s">
+          <p class="eq-kind-h" style="background:var(--eq-lav)">IÓNICO</p>
+          <div class="eq-scene" style="--ar:100/40" aria-hidden="true">
+            <span class="eq-atom eq-na" data-atom="Na" style="--x:8;--y:4;--w:30"></span>
+            <span class="eq-el a-hop2" style="--x:45;--y:14;--w:9;--d:.8s">e−</span>
+            <span class="eq-atom eq-cl" data-atom="Cl" style="--x:62;--y:4;--w:30"></span>
+          </div>
+          <p>Un átomo cede electrones y el otro los gana.</p>
+          <span class="eq-ex">Ejemplo: NaCl</span>
+        </div>
+        <div class="eq-card eq-kind a-rise" style="--d:.3s">
+          <p class="eq-kind-h" style="background:var(--eq-pink)">COVALENTE POLAR</p>
+          <div class="eq-scene" style="--ar:100/40" aria-hidden="true">
+            <span class="eq-atom eq-o" data-atom="O" style="--x:6;--y:2;--w:34"></span>
+            <span class="eq-atom eq-h" data-atom="H" data-mouth="o" style="--x:68;--y:7;--w:24"></span>
+            <span class="eq-el" style="--x:42;--y:15;--w:8">e−</span>
+            <span class="eq-el" style="--x:50;--y:15;--w:8">e−</span>
+          </div>
+          <p>Comparten electrones, pero uno jala más.</p>
+          <span class="eq-ex">Ejemplo: H<sub>2</sub>O</span>
+        </div>
+        <div class="eq-card eq-kind a-rise" style="--d:.45s">
+          <p class="eq-kind-h" style="background:var(--eq-sky)">COVALENTE NO POLAR</p>
+          <div class="eq-scene" style="--ar:100/40" aria-hidden="true">
+            <span class="eq-atom eq-o" data-atom="O" style="--x:8;--y:4;--w:30"></span>
+            <span class="eq-atom eq-o" data-atom="O" style="--x:62;--y:4;--w:30"></span>
+            <span class="eq-el" style="--x:42;--y:14;--w:8">e−</span>
+            <span class="eq-el" style="--x:50;--y:14;--w:8">e−</span>
+          </div>
+          <p>Comparten electrones por igual.</p>
+          <span class="eq-ex">Ejemplo: O<sub>2</sub></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. RETO -->
+    <section class="eq-slide bg-sky" data-title="Reto">
+      <div class="eq-title-row">
+        <h2 class="eq-title a-rise">¡Reto! ¿Qué enlace es?</h2>
+        <span class="eq-score" id="eqScore" aria-live="polite">0 de 3</span>
+      </div>
+      <div class="eq-quiz" id="eqQuiz"></div>
+      <div class="eq-actions">
+        <button type="button" class="hb-btn eq-btn eq-btn--alt" id="eqRetry" hidden>↻ Intentar de nuevo</button>
+      </div>
+    </section>
+
+  </main>
+
+  <div class="eq-controls">
+    <button type="button" class="hb-btn eq-btn eq-btn--alt" id="eqPrev" aria-label="Anterior">←<span class="eq-lbl"> Anterior</span></button>
+    <span class="eq-count" id="eqCount"></span>
+    <button type="button" class="hb-btn eq-btn eq-btn--main" id="eqNext" aria-label="Siguiente"><span class="eq-lbl">Siguiente </span>→</button>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+<script src="../../scripts/hybridge-logo.js"></script>
+</body>
+</html>
