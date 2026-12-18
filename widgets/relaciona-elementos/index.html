@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Relaciona cada pista con su elemento · Hybridge</title>
+  <meta name="description" content="Relaciona ocho pistas sobre número atómico, protones y electrones con su elemento de la tabla periódica.">
+  <link rel="canonical" href="https://mariaayala-rgb.github.io/hybridge-widgets/widgets/relaciona-elementos/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hybridge">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="Relaciona cada pista con su elemento">
+  <meta property="og:description" content="Relaciona ocho pistas sobre número atómico, protones y electrones con su elemento de la tabla periódica.">
+  <meta property="og:url" content="https://mariaayala-rgb.github.io/hybridge-widgets/widgets/relaciona-elementos/">
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/components.css">
+  <link rel="stylesheet" href="widget.css">
+</head>
+<body>
+
+<div class="wrap" id="rxApp">
+
+  <nav class="rx-nav" id="rxNav" aria-label="Secciones"></nav>
+
+  <main class="rx-deck">
+
+    <!-- PORTADA -->
+    <section class="rx-slide rx-cover" data-title="Inicio">
+      <div class="rx-cover-text">
+        <hybridge-logo fill="#0C1821" width="120px"></hybridge-logo>
+        <span class="rx-tag">Número atómico y protones</span>
+        <h1 class="rx-title rx-title--xl">Relaciona cada pista con su elemento</h1>
+        <p class="rx-lead">Lee los enunciados numerados de la izquierda y escribe cada número en el elemento que le corresponde.</p>
+        <div class="rx-tip">
+          <b>¿Cómo se juega?</b> Cada enunciado tiene un <b>número</b>. Toca el cuadro <b>?</b> del elemento que creas correcto y elige el número del enunciado que le corresponde. Cuando todos tengan número, presiona <b>Revisar</b>.
+          <span class="rx-tip-link">Para consultar los datos de cada elemento usa la tabla periódica interactiva: <a href="https://ptable.com/" target="_blank" rel="noopener">ptable.com</a></span>
+        </div>
+        <button type="button" class="hb-btn rx-btn rx-btn--main" id="rxStart">Empezar →</button>
+      </div>
+
+      <!-- Demostración: el número del enunciado va al cuadro del elemento -->
+      <svg class="rx-demo" viewBox="0 0 260 250" aria-hidden="true">
+        <g class="rx-d-card">
+          <rect x="6" y="18" width="248" height="62" rx="16" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
+          <circle cx="36" cy="49" r="15" fill="#FFE08A" stroke="#1B2A41" stroke-width="3"/>
+          <text x="36" y="55" class="rx-d-num">1</text>
+          <text x="62" y="45" class="rx-d-txt">Su número atómico</text>
+          <text x="62" y="65" class="rx-d-txt">es 1.</text>
+        </g>
+        <g class="rx-d-el">
+          <rect x="6" y="150" width="248" height="70" rx="16" fill="#fff" stroke="#1B2A41" stroke-width="3"/>
+          <rect class="rx-d-elbg" x="6" y="150" width="248" height="70" rx="16" fill="#D5B8FF" stroke="#1B2A41" stroke-width="3"/>
+          <rect x="22" y="164" width="42" height="42" rx="10" fill="#D5B8FF" stroke="#1B2A41" stroke-width="3"/>
+          <text x="43" y="193" class="rx-d-sym">H</text>
+          <text x="76" y="192" class="rx-d-name">Hidrógeno</text>
+          <rect x="190" y="163" width="44" height="44" rx="10" fill="#fff" stroke="#1B2A41" stroke-width="3" stroke-dasharray="6 5"/>
+          <text x="212" y="193" class="rx-d-q">?</text>
+        </g>
+        <g class="rx-d-fly">
+          <circle cx="36" cy="49" r="15" fill="#FFE08A" stroke="#1B2A41" stroke-width="3"/>
+          <text x="36" y="55" class="rx-d-num">1</text>
+        </g>
+        <text x="236" y="146" class="rx-d-ok">✓</text>
+      </svg>
+    </section>
+
+    <!-- ACTIVIDAD -->
+    <section class="rx-slide rx-play" data-title="Relaciona">
+      <div class="rx-bar">
+        <span id="rxCnt" aria-live="polite">0 de 8 respondidos</span>
+        <span class="rx-prog" aria-hidden="true"><i id="rxPg"></i></span>
+      </div>
+      <div class="rx-grid" id="rxGrid"></div>
+      <div class="rx-actions">
+        <button type="button" class="hb-btn rx-btn rx-btn--alt" id="rxReset">Mezclar y reiniciar</button>
+        <button type="button" class="hb-btn rx-btn rx-btn--pink" id="rxFix" hidden>Corregir los incorrectos</button>
+        <button type="button" class="hb-btn rx-btn rx-btn--main" id="rxCheck" disabled>Revisar</button>
+      </div>
+      <div class="rx-result" id="rxResult" aria-live="polite" hidden></div>
+    </section>
+
+  </main>
+
+  <div class="rx-controls">
+    <button type="button" class="hb-btn rx-btn rx-btn--alt" id="rxPrev" aria-label="Anterior">←<span class="rx-lbl"> Anterior</span></button>
+    <span class="rx-count" id="rxCount"></span>
+    <button type="button" class="hb-btn rx-btn rx-btn--alt" id="rxNext" aria-label="Siguiente"><span class="rx-lbl">Siguiente </span>→</button>
+  </div>
+
+</div>
+
+<!-- Ventana para elegir el número -->
+<div class="rx-pick" id="rxPick" role="dialog" aria-modal="true" aria-labelledby="rxPickT" hidden>
+  <div class="rx-pick-box">
+    <h2 id="rxPickT"></h2>
+    <p>Elige el número del enunciado que le corresponde.</p>
+    <div class="rx-nums" id="rxNums"></div>
+    <div class="rx-pick-x">
+      <button type="button" class="hb-btn rx-btn rx-btn--alt rx-btn--sm" id="rxPickDel">Quitar</button>
+      <button type="button" class="hb-btn rx-btn rx-btn--alt rx-btn--sm" id="rxPickNo">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+<canvas class="rx-fx" id="rxFx" aria-hidden="true"></canvas>
+
+<script src="script.js"></script>
+<script src="../../scripts/hybridge-logo.js"></script>
+</body>
+</html>
