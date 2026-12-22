@@ -1,0 +1,277 @@
+/* =========================================================================
+   MÉTODOS DE INVESTIGACIÓN
+   Conserva el estilo del material original: fondo con puntos, un color por
+   método y títulos en Space Grotesk.
+   ========================================================================= */
+
+:root {
+  --mi-navy: #0C1821;
+  --mi-yellow: #E2F897;
+  --mi-blue: #B6DCFE;
+  --mi-mint: #A4F9C8;
+  --mi-pink: #FFB1D2;
+  --mi-display: "Space Grotesk", var(--font-sans);
+  --mi-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[hidden] { display: none !important; }
+
+/* App de altura fija: el embed del Hub mide 750 px de alto */
+html, body { height: 100%; }
+body {
+  --mi-bg: #0C1821;
+  --tx: #FFFFFF;
+  --sub: #B6DCFE;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  padding: var(--space-3) 0;
+  overflow: hidden;
+  background-color: var(--mi-bg);
+  background-image: radial-gradient(circle, rgba(127, 127, 127, 0.18) 1.5px, transparent 2px);
+  background-size: 28px 28px;
+  color: var(--tx);
+  transition: background-color 0.7s ease;
+}
+body.is-light { --tx: #0C1821; --sub: #304D6D; }
+body > .wrap { width: 100%; flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 0 var(--space-4); }
+.mi-fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 30; }
+
+/* -------------------------------------------------------------------------
+   BOTONES, NAVEGACIÓN Y CONTROLES
+   ------------------------------------------------------------------------- */
+
+.mi-btn {
+  min-height: 46px; padding: 10px 26px;
+  border: 0; border-radius: 999px;
+  background: var(--mi-yellow); color: var(--mi-navy);
+  font: 700 1.05rem var(--mi-display);
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+.mi-btn:hover { transform: translateY(-2px); }
+.mi-btn--dark { background: var(--mi-navy); color: #fff; }
+
+.mi-nav { flex: none; display: flex; justify-content: center; align-items: center; gap: 8px; min-height: 22px; margin-bottom: 8px; }
+.mi-dot { width: 12px; height: 12px; padding: 0; border: 0; border-radius: 6px; background: var(--tx); opacity: 0.3; cursor: pointer; transition: width 0.3s ease, opacity 0.3s ease; }
+.mi-dot.is-seen { opacity: 0.6; }
+.mi-dot.is-active { width: 36px; opacity: 1; }
+.mi-dot:disabled { cursor: not-allowed; opacity: 0.15; }
+
+.mi-controls { flex: none; display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-top: 10px; }
+.mi-nb { min-height: 42px; padding: 6px 18px; border: 0; border-radius: 999px; background: rgba(127, 127, 127, 0.28); color: var(--tx); font: 700 1rem var(--mi-display); cursor: pointer; }
+.mi-nb:hover:not(:disabled) { background: var(--tx); color: var(--mi-bg); }
+.mi-nb:disabled { opacity: 0.3; cursor: not-allowed; }
+.mi-nb.is-ready { background: var(--mi-yellow); color: var(--mi-navy); animation: miPop 0.5s both; }
+.mi-count { font: 700 0.95rem var(--mi-display); color: var(--sub); }
+.mi-btn:focus-visible, .mi-nb:focus-visible, .mi-dot:focus-visible, .mi-card:focus-visible, .mi-chip:focus-visible { outline: 3px solid var(--tx); outline-offset: 2px; }
+
+/* -------------------------------------------------------------------------
+   PANTALLAS
+   ------------------------------------------------------------------------- */
+
+.mi-deck { position: relative; flex: 1; min-height: 0; overflow-x: clip; }
+.mi-slide {
+  display: none;
+  flex-direction: column;
+  justify-content: safe center;
+  gap: 12px;
+  height: 100%;
+  padding: 4px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.mi-slide > * { flex: none; }
+.mi-slide.is-active { display: flex; }
+.mi-slide.enter-next { animation: miNext 0.6s var(--mi-ease) both; }
+.mi-slide.enter-prev { animation: miPrev 0.6s var(--mi-ease) both; }
+@keyframes miNext { from { opacity: 0; transform: translateX(40px); } }
+@keyframes miPrev { from { opacity: 0; transform: translateX(-40px); } }
+.mi-up { animation: miUp 0.6s var(--mi-ease) var(--d, 0s) both; }
+@keyframes miUp { from { opacity: 0; transform: translateY(18px); } }
+@keyframes miPop { from { opacity: 0; transform: scale(0.6); } 70% { transform: scale(1.04); } }
+@keyframes miShake { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+@keyframes miSpin { to { transform: rotate(360deg); } }
+@keyframes miFloat { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-6px) rotate(3deg); } }
+
+.mi-h1 { font: 700 2.7rem/1.1 var(--mi-display); letter-spacing: -0.02em; }
+.mi-h2 { font: 700 2.1rem/1.15 var(--mi-display); letter-spacing: -0.02em; }
+.mi-kick { font: 700 0.95rem/1.3 var(--mi-display); letter-spacing: 0.1em; text-transform: uppercase; color: var(--sub); }
+.mi-sub { font-size: 1rem; line-height: 1.4; }
+.mi-blue { color: var(--mi-blue); }
+.mi-tag { padding: 0 0.16em; border-radius: 0.2em; background: var(--mi-navy); color: var(--mi-mint); }
+
+/* -------------------------------------------------------------------------
+   PORTADA
+   ------------------------------------------------------------------------- */
+
+.mi-slide.mi-cover.is-active { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: center; gap: var(--space-5); }
+.mi-cover-text { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; min-width: 0; }
+/* contain: el giro no debe desbordar la pantalla */
+.mi-cover-art { position: relative; width: 100%; max-width: 320px; aspect-ratio: 1; justify-self: center; contain: paint; }
+.mi-orbit { position: absolute; inset: 0; border: 3px dashed rgba(182, 220, 254, 0.25); border-radius: 50%; animation: miSpin 26s linear infinite; }
+.mi-orbit i {
+  position: absolute; left: 41%; top: 41%;
+  display: grid; place-items: center;
+  width: 18%; aspect-ratio: 1; border-radius: 50%;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+  transform: rotate(calc(var(--k) * 72deg)) translateY(-215%) rotate(calc(var(--k) * -72deg));
+}
+.mi-orbit i svg { width: 60%; height: 60%; stroke-width: 3.6; animation: miSpin 26s linear infinite reverse; }
+.mi-sun { position: absolute; inset: 23%; display: grid; place-items: center; border-radius: 50%; background: var(--mi-blue); animation: miPop 0.8s var(--mi-ease) 0.2s both; }
+.mi-float { width: 60%; animation: miFloat 4s ease-in-out infinite; }
+.mi-float svg { display: block; width: 100%; height: auto; }
+
+/* -------------------------------------------------------------------------
+   CARTAS
+   ------------------------------------------------------------------------- */
+
+.mi-cards { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; }
+.mi-card {
+  grid-column: span 2;
+  display: grid;
+  min-height: 262px; padding: 0;
+  border: 0; border-radius: 22px;
+  background: none; color: var(--mi-navy);
+  font-family: var(--font-sans);
+  cursor: pointer;
+  transition: transform 0.15s ease-in;
+}
+.mi-card:nth-child(4) { grid-column: 2 / span 2; }
+.mi-card.is-turning { transform: scaleX(0); }
+/* Las dos caras comparten celda: la carta mide lo que mida la más larga */
+.mi-front, .mi-back { grid-area: 1 / 1; display: flex; flex-direction: column; min-width: 0; border-radius: 22px; padding: 12px; }
+.mi-front { align-items: center; justify-content: space-between; gap: 6px; background: var(--c); text-align: center; }
+.mi-back { visibility: hidden; gap: 5px; background: var(--mi-navy); color: #fff; text-align: left; box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.14); }
+.mi-card.is-flipped .mi-front { visibility: hidden; }
+.mi-card.is-flipped .mi-back { visibility: visible; }
+.mi-n { font: 700 1.1rem var(--mi-display); opacity: 0.65; }
+.mi-ic { width: 92px; animation: miFloat 3.6s ease-in-out var(--d) infinite; }
+.mi-ic svg { display: block; width: 100%; height: auto; }
+.mi-name { font: 700 1.25rem/1.1 var(--mi-display); }
+.mi-tap { font-size: 0.85rem; font-weight: 600; opacity: 0.75; }
+.mi-back .mi-name { font-size: 1.05rem; color: var(--c); }
+.mi-q { font: 700 0.75rem var(--mi-display); letter-spacing: 0.1em; text-transform: uppercase; color: #C9D3DD; }
+.mi-d { font-size: 0.92rem; line-height: 1.32; }
+.mi-ex { margin-top: auto; padding: 7px 10px; border-radius: 12px; background: var(--c); color: var(--mi-navy); font-size: 0.86rem; font-weight: 600; line-height: 1.3; }
+.mi-msg { min-height: 1.4em; font-weight: 700; color: var(--mi-yellow); text-align: center; }
+
+/* Animaciones breves de cada método */
+.mi-mini { display: block; width: 100%; height: 38px; fill: var(--c); }
+.mi-mini circle, .mi-mini rect { transform-box: fill-box; transform-origin: center; }
+.mi-mini .m-line { fill: none; stroke: #7C8B9A; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.mi-card.is-flipped .m-in circle { animation: mIn 3.6s ease-in-out infinite; }
+.mi-card.is-flipped .m-big { animation: mBig 3.6s ease-in-out infinite; }
+.mi-card.is-flipped .m-out circle { animation: mOut 3.6s ease-in-out infinite; }
+.mi-card.is-flipped .m-parts rect { animation: mParts 3.6s ease-in-out infinite; }
+.mi-mini .m-cmp circle { fill-opacity: 0.55; }
+.mi-card.is-flipped .m-cmp circle { animation: mParts 3.6s ease-in-out infinite reverse; }
+.mi-card.is-flipped .m-time { animation: mTime 4.5s ease-in-out infinite; }
+@keyframes mIn { 0%, 15% { transform: none; opacity: 1; } 55% { transform: translate(100px, var(--y)); opacity: 1; } 60%, 95% { transform: translate(100px, var(--y)); opacity: 0; } 100% { opacity: 1; } }
+@keyframes mBig { 0%, 45% { transform: scale(0.2); opacity: 0; } 65%, 95% { transform: scale(1); opacity: 1; } 100% { opacity: 0; } }
+@keyframes mOut { 0%, 15% { transform: translate(-100px, var(--y)); opacity: 0; } 25% { opacity: 1; } 60%, 95% { transform: none; opacity: 1; } 100% { opacity: 0; } }
+@keyframes mParts { 0%, 20%, 90%, 100% { transform: none; } 45%, 65% { transform: translateX(var(--x)); } }
+@keyframes mTime { 0% { transform: translateX(-132px); } 75%, 100% { transform: none; } }
+
+/* -------------------------------------------------------------------------
+   RETO
+   ------------------------------------------------------------------------- */
+
+.mi-dots { display: flex; gap: 8px; }
+.mi-dots i { width: 16px; height: 16px; border-radius: 50%; background: rgba(255, 255, 255, 0.22); transition: background 0.3s; }
+.mi-dots i.is-on { background: var(--mi-yellow); }
+.mi-case { display: flex; align-items: center; gap: 18px; min-height: 140px; padding: 16px 22px; border-radius: 24px; background: #fff; color: var(--mi-navy); }
+.mi-case p { font: 700 1.25rem/1.32 var(--mi-display); }
+.mi-lupa { flex: none; display: grid; place-items: center; width: 72px; height: 72px; border-radius: 50%; background: var(--mi-yellow); animation: miFloat 3s ease-in-out infinite; }
+.mi-lupa svg { width: 58%; }
+.mi-chips { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 10px; }
+.mi-chip {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+  min-height: 124px; padding: 10px 6px;
+  border: 0; border-radius: 20px;
+  background: var(--c); color: var(--mi-navy);
+  font: 700 1rem/1.15 var(--mi-display);
+  cursor: pointer;
+  transition: transform 0.2s, opacity 0.3s;
+}
+.mi-chip svg { flex: none; width: 42px; height: 42px; stroke-width: 3.4; }
+.mi-chip:hover:not(:disabled) { transform: translateY(-3px); }
+.mi-chip:disabled { cursor: default; opacity: 0.4; }
+.mi-chip.is-good { opacity: 1; box-shadow: inset 0 0 0 4px var(--mi-navy), 0 0 0 4px #fff; animation: miPop 0.5s both; }
+.mi-chip.is-bad { animation: miShake 0.4s; }
+.mi-fb { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 78px; padding: 12px 18px; border-radius: 18px; color: var(--mi-navy); font-weight: 600; line-height: 1.35; visibility: hidden; }
+.mi-fb.is-show { visibility: visible; animation: miUp 0.35s both; }
+.mi-fb.is-ok { background: var(--mi-mint); }
+.mi-fb.is-bad { background: var(--mi-pink); }
+.mi-fb b { font-weight: 800; }
+
+/* -------------------------------------------------------------------------
+   CIERRE
+   ------------------------------------------------------------------------- */
+
+.mi-end { display: grid; grid-template-columns: minmax(0, 1fr) 210px; align-items: center; gap: 20px; }
+.mi-sum { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.mi-sum-card { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 124px; padding: 10px; border-radius: 20px; background: var(--mi-navy); color: var(--c); text-align: center; }
+.mi-sum-card b { font: 700 1.05rem/1.15 var(--mi-display); }
+.mi-sum-ic { display: grid; place-items: center; width: 56px; height: 56px; border-radius: 16px; background: var(--c); }
+.mi-sum-ic svg { width: 40px; height: 40px; stroke-width: 3.2; }
+.mi-score { align-self: center; text-align: center; font: 700 1.15rem/1.3 var(--mi-display); }
+.mi-det { padding-right: 12px; }   /* espacio para el vaivén de la lupa */
+.mi-det-in { position: relative; animation: miFloat 3.2s ease-in-out infinite; }
+.mi-det-in > svg { display: block; width: 100%; height: auto; }
+.mi-det-logo { position: absolute; left: 34%; top: 54.3%; width: 30%; }
+#miFinal > .mi-btn { align-self: flex-start; }
+@keyframes armL { 0%, 100% { transform: rotate(4deg); } 50% { transform: rotate(-4deg); } }
+@keyframes armR { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(8deg); } }
+@keyframes hatT { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg); } }
+
+/* -------------------------------------------------------------------------
+   RESPONSIVO
+   ------------------------------------------------------------------------- */
+
+@media (max-width: 599px) {
+  .mi-slide.mi-cover.is-active { display: flex; flex-direction: column-reverse; justify-content: safe center; }
+  .mi-cover-text { width: 100%; }
+  .mi-cover-art { max-width: 210px; }
+  .mi-cards { grid-template-columns: minmax(0, 1fr); }
+  .mi-card, .mi-card:nth-child(4) { grid-column: auto; min-height: 210px; }
+  .mi-chips { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .mi-chip { flex-direction: row; justify-content: flex-start; min-height: 42px; padding: 5px 14px; border-radius: 14px; text-align: left; }
+  .mi-chip svg { width: 26px; height: 26px; }
+  .mi-end { grid-template-columns: minmax(0, 1fr); }
+  .mi-det { width: 150px; justify-self: center; order: -1; }
+}
+
+@media (max-width: 480px) {
+  body { padding: var(--space-2) 0; }
+  body > .wrap { padding: 0 var(--space-2); }
+  .mi-lbl { display: none; }
+  .mi-slide { gap: 8px; }
+  .mi-h1 { font-size: 1.9rem; overflow-wrap: anywhere; }
+  .mi-h2 { font-size: 1.45rem; }
+  .mi-kick { font-size: 0.82rem; letter-spacing: 0.06em; }
+  .mi-sub { font-size: 0.86rem; }
+  .mi-ic { width: 76px; }
+  .mi-case { min-height: 0; gap: 10px; padding: 12px; border-radius: 18px; }
+  .mi-case p { font-size: 0.98rem; }
+  .mi-lupa { width: 40px; height: 40px; }
+  .mi-fb { flex-direction: column; align-items: stretch; min-height: 0; padding: 10px 12px; font-size: 0.88rem; }
+  .mi-fb:not(.is-show) { display: none; }
+  .mi-sum { gap: 8px; }
+  .mi-sum-card { min-height: 0; padding: 10px 6px; }
+  .mi-sum-card b { font-size: 0.9rem; }
+  .mi-sum-ic { width: 42px; height: 42px; border-radius: 12px; }
+  .mi-sum-ic svg { width: 30px; height: 30px; }
+  .mi-score { font-size: 0.98rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition: none !important;
+  }
+}
