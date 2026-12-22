@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Métodos de investigación · Hybridge</title>
+  <meta name="description" content="Voltea las cartas para conocer cinco métodos de investigación y resuelve cinco casos como detective.">
+  <link rel="canonical" href="https://mariaayala-rgb.github.io/hybridge-widgets/widgets/metodos-de-investigacion/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hybridge">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="Métodos de investigación">
+  <meta property="og:description" content="Inductivo, deductivo, análisis-síntesis, comparativo e histórico: cinco cartas y cinco casos por resolver.">
+  <meta property="og:url" content="https://mariaayala-rgb.github.io/hybridge-widgets/widgets/metodos-de-investigacion/">
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/components.css">
+  <link rel="stylesheet" href="widget.css">
+</head>
+<body>
+
+<div class="wrap">
+
+  <nav class="mi-nav" id="miNav" aria-label="Pantallas"></nav>
+
+  <main class="mi-deck">
+
+    <!-- PORTADA -->
+    <section class="mi-slide mi-cover" data-title="Inicio" data-bg="#0C1821">
+      <div class="mi-cover-text">
+        <hybridge-logo fill="#FFFFFF" width="120px"></hybridge-logo>
+        <h1 class="mi-h1 mi-up">Métodos de <span class="mi-blue">investigación</span></h1>
+        <button type="button" class="mi-btn mi-up" style="--d:.2s" id="miStart">Comenzar →</button>
+      </div>
+      <div class="mi-cover-art" aria-hidden="true">
+        <div class="mi-orbit" id="miOrbit"></div>
+        <div class="mi-sun"><div class="mi-float" id="miSunIcon"></div></div>
+      </div>
+    </section>
+
+    <!-- CARTAS -->
+    <section class="mi-slide" data-title="Cartas" data-bg="#304D6D" id="miCartas">
+      <h2 class="mi-kick">Voltea cada carta para tener mayor información</h2>
+      <div class="mi-cards" id="miCards"></div>
+      <p class="mi-msg" id="miMsg" aria-live="polite"></p>
+    </section>
+
+    <!-- RETO -->
+    <section class="mi-slide" data-title="Reto" data-bg="#0C1821" id="miReto">
+      <h2 class="mi-kick">Reto: ¿qué método usarías?</h2>
+      <p class="mi-sub">Selecciona el método que utilizarías, debes acertar para poder avanzar.</p>
+      <div class="mi-dots" id="miDots" role="img"></div>
+      <div class="mi-case" id="miCase"></div>
+      <div class="mi-chips" id="miChips" role="group" aria-label="Métodos"></div>
+      <div class="mi-fb" id="miFb" aria-live="polite"></div>
+    </section>
+
+    <!-- CIERRE -->
+    <section class="mi-slide" data-title="Cierre" data-bg="#A4F9C8" data-light id="miFinal">
+      <p class="mi-kick">Casos resueltos</p>
+      <h2 class="mi-h2">¡Ya eres <span class="mi-tag">detective</span> de métodos!</h2>
+      <div class="mi-end">
+        <div class="mi-sum" id="miSum"></div>
+        <div class="mi-det" aria-hidden="true">
+          <div class="mi-det-in">
+<svg width="440" height="700" viewBox="0 0 440 700">
+<ellipse cx="220" cy="676" rx="140" ry="16" fill="rgba(12,24,33,.15)"/>
+<rect x="150" y="470" width="62" height="190" rx="24" fill="#304D6D"/><rect x="228" y="470" width="62" height="190" rx="24" fill="#304D6D"/>
+<path d="M136 660h86a8 8 0 0 1 8 8v10a8 8 0 0 1-8 8h-96a8 8 0 0 1-8-8c0-14 8-18 18-18z" fill="#fff" stroke="#0C1821" stroke-width="5"/><path d="M304 660h-86a8 8 0 0 0-8 8v10a8 8 0 0 0 8 8h96a8 8 0 0 0 8-8c0-14-8-18-18-18z" fill="#fff" stroke="#0C1821" stroke-width="5"/>
+<g style="transform-origin:116px 300px;animation:armL 3.2s ease-in-out infinite"><rect x="86" y="290" width="58" height="190" rx="29" fill="#0C1821"/><circle cx="115" cy="484" r="26" fill="#F2C7A5"/></g>
+<rect x="112" y="260" width="216" height="260" rx="60" fill="#0C1821"/>
+<path d="M150 440h140l22 70H128z" fill="#16283a"/><path d="M176 262q44 40 88 0" fill="#16283a"/>
+<line x1="198" y1="290" x2="198" y2="352" stroke="#B6DCFE" stroke-width="7" stroke-linecap="round"/><line x1="242" y1="290" x2="242" y2="352" stroke="#B6DCFE" stroke-width="7" stroke-linecap="round"/>
+<g style="transform-origin:326px 300px;animation:armR 3.2s ease-in-out infinite"><rect x="296" y="290" width="58" height="170" rx="29" fill="#0C1821" transform="rotate(-18 326 300)"/><g transform="translate(372 150) rotate(18)"><rect x="-8" y="70" width="16" height="90" rx="8" fill="#E2F897" transform="translate(0 0)"/><circle cx="0" cy="40" r="62" fill="rgba(182,220,254,.35)" stroke="#E2F897" stroke-width="14"/><path d="M-30 24a36 36 0 0 1 24-22" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/></g><circle cx="342" cy="440" r="26" fill="#F2C7A5"/></g>
+<rect x="190" y="228" width="60" height="50" rx="20" fill="#F2C7A5"/>
+<circle cx="220" cy="178" r="82" fill="#F2C7A5"/><path d="M142 168q8-58 78-60 70 2 78 60-30-26-78-26t-78 26z" fill="#5a3a22"/>
+<circle cx="192" cy="190" r="7" fill="#0C1821"/><circle cx="248" cy="190" r="7" fill="#0C1821"/><path d="M196 218q24 22 48 0" fill="none" stroke="#0C1821" stroke-width="6" stroke-linecap="round"/><circle cx="170" cy="212" r="10" fill="#FFB1D2" opacity=".7"/><circle cx="270" cy="212" r="10" fill="#FFB1D2" opacity=".7"/>
+<g style="transform-origin:220px 120px;animation:hatT 3.2s ease-in-out infinite"><ellipse cx="220" cy="128" rx="128" ry="26" fill="#304D6D"/><path d="M142 124q0-70 78-70t78 70z" fill="#304D6D"/><rect x="142" y="104" width="156" height="20" fill="#E2F897"/><circle cx="220" cy="80" r="0" fill="#fff"/></g></svg>            <hybridge-logo class="mi-det-logo" fill="#FFFFFF" width="100%"></hybridge-logo>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="mi-btn mi-btn--dark" id="miRepeat">Repetir ↺</button>
+    </section>
+
+  </main>
+
+  <div class="mi-controls">
+    <button type="button" class="mi-nb" id="miPrev" aria-label="Anterior">←<span class="mi-lbl"> Anterior</span></button>
+    <span class="mi-count" id="miCount"></span>
+    <button type="button" class="mi-nb" id="miNext" aria-label="Siguiente"><span class="mi-lbl" id="miNextLbl">Siguiente </span>→</button>
+  </div>
+
+</div>
+
+<canvas class="mi-fx" id="miFx" aria-hidden="true"></canvas>
+
+<script src="script.js"></script>
+<script src="../../scripts/hybridge-logo.js"></script>
+</body>
+</html>
