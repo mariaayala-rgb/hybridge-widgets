@@ -1,0 +1,160 @@
+/* =========================================================================
+   PRODUCTOS DE LA INVESTIGACIÓN
+   Conserva el estilo del material original: fondo negro, un color por
+   producto y dibujos que se trazan solos.
+   ========================================================================= */
+
+:root {
+  --pi-black: #050607;
+  --pi-ink: #0C1821;
+  --pi-display: "Space Grotesk", var(--font-sans);
+  --pi-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[hidden] { display: none !important; }
+
+/* App de altura fija: el embed del Hub mide 750 px de alto */
+html, body { height: 100%; }
+body { display: flex; flex-direction: column; height: 100vh; padding: var(--space-3) 0; overflow: hidden; background: var(--pi-black); color: #fff; }
+body > .wrap { width: 100%; flex: 1; min-height: 0; display: flex; flex-direction: column; padding: 0 var(--space-4); }
+
+/* -------------------------------------------------------------------------
+   BOTONES, NAVEGACIÓN Y CONTROLES
+   ------------------------------------------------------------------------- */
+
+.pi-btn { min-height: 44px; padding: 8px 24px; border: 0; border-radius: 999px; background: #E2F897; color: var(--pi-ink); font: 700 1.05rem var(--pi-display); cursor: pointer; transition: transform 0.2s; }
+.pi-btn:hover { transform: translateY(-2px); }
+.pi-nav { flex: none; display: flex; justify-content: center; align-items: center; gap: 8px; min-height: 22px; margin-bottom: 6px; }
+.pi-dot { width: 12px; height: 12px; padding: 0; border: 0; border-radius: 6px; background: #fff; opacity: 0.35; cursor: pointer; transition: width 0.3s, opacity 0.3s; }
+.pi-dot.is-active { width: 36px; opacity: 1; }
+.pi-controls { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 8px; }
+.pi-nb { min-height: 42px; padding: 6px 18px; border: 0; border-radius: 999px; background: #22272C; color: #fff; font: 700 1rem var(--pi-display); cursor: pointer; }
+.pi-nb:hover:not(:disabled) { background: #fff; color: var(--pi-ink); }
+.pi-nb:disabled { opacity: 0.35; cursor: not-allowed; }
+.pi-count { font: 700 0.95rem var(--pi-display); color: #B6DCFE; }
+button:focus-visible, a:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+
+/* -------------------------------------------------------------------------
+   PANTALLAS
+   ------------------------------------------------------------------------- */
+
+.pi-deck { position: relative; flex: 1; min-height: 0; overflow-x: clip; }
+.pi-slide { display: none; flex-direction: column; justify-content: safe center; gap: 12px; height: 100%; padding: 4px; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.pi-slide > * { flex: none; }
+.pi-slide.is-active { display: flex; }
+.pi-slide.enter-next { animation: piNext 0.5s var(--pi-ease) both; }
+.pi-slide.enter-prev { animation: piPrev 0.5s var(--pi-ease) both; }
+@keyframes piNext { from { opacity: 0; transform: translateX(30px); } }
+@keyframes piPrev { from { opacity: 0; transform: translateX(-30px); } }
+.pi-up { animation: piUp 0.6s var(--pi-ease) var(--d, 0s) both; }
+@keyframes piUp { from { opacity: 0; transform: translateY(16px); } }
+@keyframes piShake { 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+
+.pi-h1 { font: 700 2.7rem/1.1 var(--pi-display); letter-spacing: -0.02em; text-wrap: balance; }
+.pi-h2 { font: 700 1.9rem/1.15 var(--pi-display); letter-spacing: -0.02em; }
+.pi-lead { font-size: 1.05rem; line-height: 1.4; color: #D5DEE6; }
+
+/* -------------------------------------------------------------------------
+   PORTADA
+   ------------------------------------------------------------------------- */
+
+.pi-cover { gap: 18px; }
+.pi-cover > hybridge-logo, .pi-cover > .pi-btn { align-self: flex-start; }
+.pi-menu { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.pi-card { display: flex; flex-direction: column; gap: 10px; min-width: 0; padding: 12px; border: 2px solid var(--c); border-radius: 20px; background: #101418; color: var(--c); text-align: left; cursor: pointer; transition: background 0.2s; }
+.pi-card:hover { background: #1B2127; }
+.pi-thumb svg { display: block; width: 100%; aspect-ratio: 5 / 4; }
+.pi-card-n { font: 700 1.1rem/1.15 var(--pi-display); }
+
+/* -------------------------------------------------------------------------
+   PRODUCTOS
+   ------------------------------------------------------------------------- */
+
+.pi-head { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.pi-chip { padding: 2px 16px 6px; border-radius: 16px; background: var(--c); color: var(--pi-ink); font: 700 2rem/1.15 var(--pi-display); letter-spacing: -0.02em; }
+.pi-def { font-size: 1.2rem; font-weight: 600; line-height: 1.35; }
+.pi-scene svg { display: block; width: 100%; height: 330px; }
+.pi-again { align-self: center; min-height: 36px; padding: 4px 16px; border: 1px solid #56616B; border-radius: 999px; background: none; color: #fff; font: 700 0.9rem var(--pi-display); cursor: pointer; }
+.pi-again:hover { border-color: #fff; }
+.pi-real { padding: 12px 16px; border-radius: 16px; background: #101418; }
+.pi-tag { display: inline-block; padding: 1px 12px 2px; border-radius: 12px; background: #fff; color: var(--pi-ink); font: 700 0.85rem var(--pi-display); }
+.pi-real p { margin: 6px 0 4px; font-size: 1rem; line-height: 1.35; }
+.pi-real a { color: var(--c); font-weight: 700; text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
+
+/* Trazos: --a es el momento en que entra y --l lo que tarda */
+.pi-scene path, .pi-thumb path { stroke-linecap: round; stroke-linejoin: round; }
+.pi-scene.is-play .dr { stroke-dasharray: 1; animation: piDraw var(--l) linear var(--a) both; }
+.pi-scene.is-play .pp { animation: piFade var(--l) ease-out var(--a) both; }
+@keyframes piDraw { 0% { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes piFade { from { opacity: 0; } }
+
+/* -------------------------------------------------------------------------
+   RETO
+   ------------------------------------------------------------------------- */
+
+.pi-qs { display: grid; gap: 10px; }
+.pi-q { padding: 12px 16px; border-radius: 18px; background: #101418; }
+.pi-qt { font-size: 1.02rem; font-weight: 600; line-height: 1.35; }
+.pi-ops { display: grid; grid-template-columns: 1.35fr 1fr 0.8fr; gap: 8px; margin-top: 8px; }
+.pi-op { min-height: 42px; padding: 6px 8px; border: 2px solid var(--c); border-radius: 14px; background: none; color: var(--c); font: 700 0.95rem/1.15 var(--pi-display); cursor: pointer; transition: background 0.2s, color 0.2s; }
+.pi-op:hover:not(:disabled) { background: rgba(255, 255, 255, 0.12); }
+.pi-op:disabled { opacity: 0.4; cursor: default; }
+.pi-op.is-ok { background: var(--c); color: var(--pi-ink); opacity: 1; }
+.pi-op.is-bad { animation: piShake 0.4s; }
+.pi-fb { min-height: 2.7em; margin-top: 8px; font-size: 0.92rem; line-height: 1.35; }
+.pi-fb.is-ok b { color: #A4F9C8; }
+.pi-fb.is-bad b { color: #FFB1D2; }
+.pi-play { display: grid; gap: 12px; }
+
+.pi-done { justify-self: end; }
+
+/* Cartel final */
+.pi-poster { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 56px; min-height: 480px; padding: 48px 32px 32px; border-radius: 22px; outline: none; background: #E2F897; color: var(--pi-ink); animation: piPop 0.6s var(--pi-ease) both; }
+@keyframes piPop { from { opacity: 0; transform: scale(0.92) rotate(-1.5deg); } }
+.pi-poster::before, .pi-poster::after { content: ""; position: absolute; top: 16px; width: 18px; height: 18px; border: 3px solid var(--pi-ink); border-radius: 50%; background: #FFB1D2; }
+.pi-poster::before { left: 16px; }
+.pi-poster::after { right: 16px; }
+.pi-poster hybridge-logo { display: block; width: 100%; max-width: 480px; }
+.pi-poster-cta { display: flex; align-items: center; gap: 18px; width: 100%; padding: 20px 24px; border-radius: 18px; background: var(--pi-ink); color: #fff; font-size: 1.4rem; line-height: 1.35; }
+.pi-poster-cta b { color: #E2F897; }
+.pi-cam { font-size: 2.8rem; line-height: 1; }
+
+/* -------------------------------------------------------------------------
+   RESPONSIVO
+   ------------------------------------------------------------------------- */
+
+@media (max-width: 680px) {
+  .pi-scene svg { height: 300px; }
+}
+
+@media (max-width: 480px) {
+  body { padding: var(--space-2) 0; }
+  body > .wrap { padding: 0 var(--space-2); }
+  .pi-lbl { display: none; }
+  .pi-slide { gap: 10px; }
+  .pi-h1 { font-size: 1.75rem; overflow-wrap: anywhere; }
+  .pi-h2 { font-size: 1.35rem; }
+  .pi-lead { font-size: 0.92rem; }
+  .pi-menu { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .pi-card { flex-direction: row; align-items: center; padding: 8px 12px; border-radius: 16px; }
+  .pi-thumb { flex: none; width: 96px; }
+  .pi-card-n { font-size: 1rem; }
+  .pi-chip { font-size: 1.35rem; border-radius: 12px; padding: 2px 12px 4px; }
+  .pi-def { font-size: 1rem; }
+  .pi-scene svg { height: auto; }
+  .pi-real { padding: 10px 12px; }
+  .pi-real p, .pi-real a { font-size: 0.9rem; }
+  .pi-q { padding: 10px 12px; }
+  .pi-qt { font-size: 0.92rem; }
+  .pi-ops { grid-template-columns: minmax(0, 1fr); gap: 6px; }
+  .pi-op { min-height: 38px; font-size: 0.9rem; }
+  .pi-fb { min-height: 0; font-size: 0.86rem; }
+  .pi-fb:empty { display: none; }
+  .pi-play { gap: 10px; }
+  .pi-poster { gap: 40px; min-height: 420px; padding: 44px 14px 14px; }
+  .pi-poster-cta { flex-direction: column; gap: 8px; padding: 16px 12px; font-size: 1.05rem; text-align: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-delay: 0s !important; transition: none !important; }
+}
