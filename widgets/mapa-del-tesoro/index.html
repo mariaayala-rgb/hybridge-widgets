@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Tu mapa del tesoro · Hybridge</title>
+  <meta name="description" content="Guía para avanzar paso a paso en tu proyecto final de investigación y marcar cada tarea hasta abrir el cofre.">
+  <link rel="canonical" href="https://mariaayala-rgb.github.io/hybridge-widgets/widgets/mapa-del-tesoro/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Hybridge">
+  <meta property="og:locale" content="es_MX">
+  <meta property="og:title" content="Tu mapa del tesoro">
+  <meta property="og:description" content="Guía con lista de tareas para tu proyecto final de investigación.">
+  <meta property="og:url" content="https://mariaayala-rgb.github.io/hybridge-widgets/widgets/mapa-del-tesoro/">
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap">
+  <link rel="stylesheet" href="../../styles/tokens.css">
+  <link rel="stylesheet" href="../../styles/base.css">
+  <link rel="stylesheet" href="../../styles/components.css">
+  <link rel="stylesheet" href="widget.css">
+</head>
+<body>
+
+<p class="mt-warn" id="mtWarn" hidden>Este navegador no deja guardar tu avance aquí. Usa «Guardar mi avance» en la última pantalla para no perderlo.</p>
+
+<!-- Barra: los 5 pasos y el avance total, siempre visibles -->
+<header class="mt-bar">
+  <nav class="mt-route" id="mtRoute" aria-label="Pasos"></nav>
+  <div class="mt-prog">
+    <div class="mt-prog-t"><span>Tu avance</span><span><b id="mtCnt">0</b> de <span id="mtTot">0</span> tareas</span></div>
+    <div class="mt-track"><div id="mtFill"></div></div>
+  </div>
+</header>
+
+<main class="mt-deck">
+
+  <!-- PORTADA -->
+  <section class="mt-slide mt-cover" data-step="0">
+    <div class="mt-hero">
+      <div>
+        <hybridge-logo fill="#FFFFFF" width="120px"></hybridge-logo>
+        <span class="mt-tag">Proyecto final de investigación</span>
+        <h1>Esto es sólo una guía para que tú construyas <span>tu propio mapa del tesoro</span></h1>
+        <p class="mt-lead">Durante esta guía podrás ir marcando cada tarea que vayas avanzando en tu proyecto independiente y podrás ir viendo tu progreso.</p>
+        <p class="mt-how">✅ <b>Marca</b> cada tarea</p>
+        <button type="button" class="hb-btn hb-btn-primary" id="mtStart">Comenzar →</button>
+      </div>
+      <svg aria-hidden="true" viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg" stroke="#0C1821" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><g class="mt-fl"><path d="M40 70l60-22 70 24 70-24 70 22 20 10v200l-20-8-70 22-70-24-70 24-60-18z" fill="#F6E7B8"/><path d="M100 48v200M170 72v200M240 48v200M310 70v200" stroke="#d9c58a" stroke-width="3" fill="none"/><path class="mt-dash" d="M70 230C110 170 140 250 180 190S250 120 290 150 310 120 320 100" fill="none" stroke="#FF5C8A" stroke-width="6"/><path d="M300 80l32 40M332 80l-32 40" stroke="#E2433F" stroke-width="10"/><circle cx="70" cy="232" r="11" fill="#fff"/><path d="M120 90l14-24 14 24z" fill="#A4F9C8"/><path d="M200 220l12-22 12 22z" fill="#A4F9C8"/><circle cx="250" cy="230" r="16" fill="#B6DCFE"/></g><g transform="translate(300 230)"><circle r="46" fill="#E2F897"/><circle r="34" fill="#fff" stroke-width="3"/><g class="mt-spin"><path d="M0-28l8 28-8 28-8-28z" fill="#FF5C8A" stroke-width="3"/></g><circle r="4" fill="#0C1821"/></g></svg>
+    </div>
+  </section>
+
+  <!-- PASO 1 -->
+  <section class="mt-slide mt-lt" data-step="1" style="--bg:#B6DCFE;--nb:#0C1821;--nc:#B6DCFE">
+    <div class="mt-head"></div>
+    <div class="mt-grid">
+      <div>
+        <p class="mt-say">Elige una <span class="mt-hl">problemática de tu comunidad</span> que te llame la atención, por ejemplo: falta de espacios verdes, tráfico, percepción de seguridad…</p>
+        <div class="mt-key"><i aria-hidden="true">🎯</i><div>Tu problema tiene que ser <span class="mt-hl">específico y abordable</span>. Evita temas demasiado amplios.</div></div>
+      </div>
+      <div class="mt-ill mt-ill--2"><svg aria-hidden="true" viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg" stroke="#0C1821" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="40" y="170" width="320" height="110" rx="14" fill="#fff"/><path d="M70 280v-70l36-26 36 26v70z" fill="#FFB1D2"/><path d="M160 280v-90h56v90z" fill="#E2F897"/><path d="M240 280v-60l32-22 32 22v60z" fill="#A4F9C8"/><circle cx="338" cy="215" r="22" fill="#A4F9C8"/><path d="M338 237v43"/><circle cx="150" cy="105" r="62" fill="#fff" fill-opacity=".85"/><path d="M194 150l54 62" stroke-width="16"/><path d="M120 105h60M150 75v60" stroke-width="0"/><text x="150" y="128" text-anchor="middle" font-size="76" font-weight="700" font-family="Space Grotesk" fill="#0C1821" stroke="none">?</text></svg><svg aria-hidden="true" viewBox="0 0 400 290" xmlns="http://www.w3.org/2000/svg" stroke="#0C1821" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M150 30c-60 0-100 30-100 70s35 55 70 52c8 20 60 22 70 0 40 4 70-14 70-52S210 30 150 30z" fill="#A4F9C8"/><path d="M130 152h40v70h-40z" fill="#C89B6A"/><circle cx="150" cy="190" r="16" fill="#FFB1D2"/><path d="M130 222c-30 10-50 24-70 34M170 222c30 10 50 24 70 34M150 222v40" fill="none" stroke-width="8" stroke="#C89B6A"/><g stroke="none" fill="#0C1821" font-family="Space Grotesk" font-weight="700" font-size="17"><text x="262" y="75">EFECTOS</text><text x="212" y="196">PROBLEMA</text><text x="212" y="216">CENTRAL</text><text x="262" y="262">CAUSAS</text></g><path d="M258 70h-30M210 190l-30 0M258 256h-28" stroke-width="3" fill="none"/></svg></div>
+    </div>
+  </section>
+  <section class="mt-slide mt-lt" data-step="1" data-tasks style="--bg:#B6DCFE;--nb:#0C1821;--nc:#B6DCFE"></section>
+
+  <!-- PASO 2 -->
+  <section class="mt-slide mt-dk" data-step="2" style="--bg:#0C1821;--nb:#E2F897;--nc:#0C1821">
+    <div class="mt-head"></div>
+    <div class="mt-grid">
+      <div>
+        <p class="mt-say">Ya tienes problema. Ahora <span class="mt-hl">planea cómo lo vas a investigar</span>:</p>
+        <div class="mt-key"><i aria-hidden="true">📋</i><div><b>Protocolo:</b> qué información necesitas y cómo la vas a obtener.</div></div>
+        <div class="mt-key"><i aria-hidden="true">🧪</i><div><b>Método:</b> encuestas, entrevistas, observación…</div></div>
+        <div class="mt-key"><i aria-hidden="true">📚</i><div><b>Estado del arte:</b> qué se ha dicho antes sobre el tema.</div></div>
+        <div class="mt-ex" style="color:#B6DCFE"><b>Ejemplo</b>Si investigas la percepción de seguridad, puedes diseñar encuestas para tu comunidad.</div>
+      </div>
+      <div class="mt-ill"><svg aria-hidden="true" viewBox="0 0 400 310" xmlns="http://www.w3.org/2000/svg" stroke="#0C1821" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="70" y="40" width="230" height="250" rx="22" fill="#fff"/><rect x="140" y="22" width="90" height="40" rx="14" fill="#E2F897"/><path d="M100 110h30M100 160h30M100 210h30" /><path d="M150 110h110M150 160h110M150 210h80" stroke="#7a8794" stroke-width="7"/><path d="M95 112l8 8 16-18M95 162l8 8 16-18" stroke-width="4" fill="none" stroke="#2b9d62"/><path d="M270 270l90-110 22 18-90 110-30 8z" fill="#FFB1D2"/><path d="M360 160l22 18" stroke="#0C1821"/><path d="M252 288l8-26 22 18z" fill="#fff"/></svg></div>
+    </div>
+  </section>
+  <section class="mt-slide mt-dk" data-step="2" data-tasks style="--bg:#0C1821;--nb:#E2F897;--nc:#0C1821"></section>
+
+  <!-- PASO 3 -->
+  <section class="mt-slide mt-lt" data-step="3" style="--bg:#FFB1D2;--nb:#0C1821;--nc:#FFB1D2">
+    <div class="mt-head"></div>
+    <div class="mt-grid">
+      <div>
+        <p class="mt-say">Con el diseño listo, <span class="mt-hl">sal al campo</span> y recoge la información que planeaste. Tus conclusiones dependen de la calidad de tus datos.</p>
+        <div class="mt-key"><i aria-hidden="true">💡</i><div>Haz preguntas <span class="mt-hl">claras y directas</span>. Mezcla preguntas abiertas y cerradas para tener datos cuantitativos y cualitativos.</div></div>
+        <div class="mt-ex"><b>Ejemplo</b>“¿Qué tan seguro te sientes en tu barrio?”<br>seguido de<br>“¿Qué medidas crees que podrían mejorar la seguridad?”</div>
+      </div>
+      <div class="mt-ill"><svg aria-hidden="true" viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg" stroke="#0C1821" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="40" y="30" width="230" height="270" rx="20" fill="#fff"/><path d="M70 80h50M70 140h50M70 200h50M70 260h30" stroke-width="0"/><g fill="none"><rect x="64" y="64" width="24" height="24" rx="7"/><rect x="64" y="118" width="24" height="24" rx="7"/><rect x="64" y="172" width="24" height="24" rx="7"/><rect x="64" y="226" width="24" height="24" rx="7"/></g><path d="M70 76l6 6 10-12M70 130l6 6 10-12M70 184l6 6 10-12" fill="none" stroke="#2b9d62" stroke-width="4"/><path d="M104 76h140M104 130h120M104 184h140M104 238h90" stroke="#7a8794" stroke-width="7"/><g transform="translate(300 90)"><circle r="26" fill="#FFB1D2"/><path d="M-30 90a30 36 0 0 1 60 0z" fill="#FFB1D2"/></g><g transform="translate(330 180)"><circle r="22" fill="#B6DCFE"/><path d="M-28 82a28 32 0 0 1 56 0z" fill="#B6DCFE"/></g><g transform="translate(290 250)"><circle r="20" fill="#E2F897"/><path d="M-26 62a26 28 0 0 1 52 0z" fill="#E2F897"/></g></svg></div>
+    </div>
+  </section>
+  <section class="mt-slide mt-lt" data-step="3" data-tasks style="--bg:#FFB1D2;--nb:#0C1821;--nc:#FFB1D2"></section>
+
+  <!-- PASO 4 -->
+  <section class="mt-slide mt-dk" data-step="4" style="--bg:#304D6D;--nb:#FFB1D2;--nc:#0C1821">
+    <div class="mt-head"></div>
+    <div class="mt-grid">
+      <div>
+        <p class="mt-say">¡Hora de analizar! Busca <span class="mt-hl">patrones y tendencias</span> que te ayuden a entender mejor el problema.</p>
+        <div class="mt-key"><i aria-hidden="true">🔎</i><div><b>Análisis:</b> examina los datos y decide qué significan.</div></div>
+        <div class="mt-key"><i aria-hidden="true">🚀</i><div><b>Propuestas:</b> con tu análisis, crea ideas que mejoren la situación. ¡Atrévete a proponer cosas fuera de lo común!</div></div>
+        <div class="mt-ex" style="color:#E2F897"><b>Ejemplo</b>La mayoría se siente insegura en un parque específico: podrías proponer mejorar la iluminación o aumentar la presencia policial.</div>
+      </div>
+      <div class="mt-ill"><svg aria-hidden="true" viewBox="0 0 420 300" xmlns="http://www.w3.org/2000/svg" stroke="#0C1821" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="30" y="40" width="250" height="230" rx="20" fill="#fff"/><path d="M60 70v170h190" fill="none"/><rect x="80" y="170" width="38" height="70" rx="6" fill="#FFB1D2"/><rect x="132" y="120" width="38" height="120" rx="6" fill="#B6DCFE"/><rect x="184" y="90" width="38" height="150" rx="6" fill="#A4F9C8"/><path d="M76 150l56-40 52-24" fill="none" stroke-width="4" stroke-dasharray="2 10"/><g transform="translate(325 100)"><circle r="46" fill="#E2F897"/><rect x="-18" y="40" width="36" height="22" rx="7" fill="#fff"/><path d="M-62 -4h-22M62 -4h22M-44 -44l-16-16M44 -44l16-16M0 -62v-18" /></g><path d="M300 250l24 -50 24 50z" fill="#FFB1D2" stroke-width="0"/></svg></div>
+    </div>
+  </section>
+  <section class="mt-slide mt-dk" data-step="4" data-tasks style="--bg:#304D6D;--nb:#FFB1D2;--nc:#0C1821"></section>
+
+  <!-- PASO 5 -->
+  <section class="mt-slide mt-lt" data-step="5" style="--bg:#A4F9C8;--nb:#0C1821;--nc:#A4F9C8">
+    <div class="mt-head"></div>
+    <div class="mt-grid">
+      <div>
+        <p class="mt-say">Reúne toda tu investigación en un <span class="mt-hl">cartel científico con forma de mapa del tesoro</span>. Aquí tu creatividad puede brillar.</p>
+        <div class="mt-key"><i aria-hidden="true">🛠️</i><div>Hazlo <span class="mt-hl">a mano</span> o con herramientas digitales como <span class="mt-hl">Canva</span> o <span class="mt-hl">Google Slides</span>.</div></div>
+        <div class="mt-key"><i aria-hidden="true">🎨</i><div>Usa iconos, flechas y colores llamativos para guiar al lector. Que cada sección sea clara y concisa.</div></div>
+      </div>
+      <div class="mt-ill"><svg aria-hidden="true" viewBox="0 0 400 320" xmlns="http://www.w3.org/2000/svg" stroke="#0C1821" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M30 60l80-24 90 30 90-30 80 24v210l-80-20-90 30-90-30-80 24z" fill="#F6E7B8"/><path d="M110 36v230M200 66v230M290 36v230" stroke="#d9c58a" stroke-width="3"/><g stroke="none" fill="#0C1821" font-family="Space Grotesk" font-weight="700" font-size="17"><text x="48" y="104">1 Introducción</text><text x="208" y="100">2 Metodología</text><text x="46" y="236">4 Conclusiones</text><text x="190" y="246">3 Resultados</text></g><path class="mt-dash" d="M70 130C110 150 150 120 180 170S260 140 330 190" fill="none" stroke="#FF5C8A" stroke-width="6"/><path d="M310 160l30 36M340 160l-30 36" stroke="#E2433F" stroke-width="10"/><path d="M60 140l-0 0" /><g transform="translate(70 172)"><path d="M0 0v-40l30 14-30 14" fill="#E2F897"/></g></svg></div>
+    </div>
+  </section>
+  <section class="mt-slide mt-lt" data-step="5" data-tasks style="--bg:#A4F9C8;--nb:#0C1821;--nc:#A4F9C8"></section>
+
+  <!-- COFRE -->
+  <section class="mt-slide mt-fin" id="mtFin" data-step="6">
+    <svg aria-hidden="true" class="mt-chest" viewBox="0 -10 300 260" xmlns="http://www.w3.org/2000/svg" stroke="#0C1821" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M40 130c0-50 40-80 110-80s110 30 110 80z" fill="#C89B6A"/><rect x="40" y="130" width="220" height="110" rx="10" fill="#B07F4C"/><path d="M40 130h220" /><rect x="128" y="112" width="44" height="52" rx="10" fill="#E2F897"/><circle cx="150" cy="138" r="7" fill="#0C1821"/><path d="M90 50v190M210 50v190" stroke-width="7"/><path d="M110 40l8-28 8 28M150 30l8-30 8 30M190 40l8-28 8 28" stroke="#E2F897" stroke-width="6" fill="none"/></svg>
+    <h2>¡Ya estoy listo<br>para mi <span>tesoro</span>!</h2>
+    <p id="mtFinMsg"></p>
+    <div class="mt-lock" id="mtLock" aria-live="polite"></div>
+    <details class="mt-sv">
+      <summary>💾 Guardar mi avance</summary>
+      <p>Tu avance se guarda solo en este dispositivo y navegador. Si quieres seguir desde otro dispositivo, copia tu código y pégalo allá.</p>
+      <textarea id="mtCode" aria-label="Tu código de avance" placeholder="Tu código de avance" spellcheck="false"></textarea>
+      <button type="button" id="mtCopy">Copiar mi código</button>
+      <button type="button" id="mtLoad">Recuperar con este código</button>
+      <div id="mtMsg" aria-live="polite"></div>
+    </details>
+    <button type="button" class="mt-rs" id="mtReset">Borrar mi avance</button>
+  </section>
+
+</main>
+
+<div class="mt-controls">
+  <button type="button" id="mtPrev" aria-label="Anterior">←<span class="mt-lbl"> Anterior</span></button>
+  <span id="mtCount"></span>
+  <button type="button" id="mtNext" aria-label="Siguiente"><span class="mt-lbl">Siguiente </span>→</button>
+</div>
+
+<script src="script.js"></script>
+<script src="../../scripts/hybridge-logo.js"></script>
+</body>
+</html>
